@@ -1,4 +1,4 @@
-import { spirits } from '../lib/drinks.mjs';
+import { drinks } from '../lib/drinks.mjs';
 import pavilion from '../assets/pavilion.png';
 import venuePhoto from '../assets/venue.webp';
 import couple from '../assets/couple.webp';
@@ -48,7 +48,7 @@ export const wedding = {
   rsvp: {
     endpoint: 'https://script.google.com/macros/s/AKfycbxSQrffu_DZB13cDdjG0acv2AZud195a6h3ph37w9ui9WsvpbkT31HfiyOxW4i1j4IR/exec',
     deadline: null,
-    drinks: ['Біле вино', 'Червоне вино', 'Ігристе', ...spirits, 'Без алкоголю'],
+    drinks,
   },
   closing: {
     image: couple,

@@ -36,10 +36,6 @@ if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exe
           {rsvp.drinks.map(drink => <label><input type="checkbox" name="drinks" value={drink} /> <span>{drink}</span></label>)}
         </div>
       </fieldset>
-      <div class="form-field">
-        <label for="guest-comment">Коментар <span class="optional">(необов’язково)</span></label>
-        <textarea id="guest-comment" name="comment" rows="3" maxlength="1000"></textarea>
-      </div>
     </fieldset>
     <button class="button button-solid" type="submit" disabled data-rsvp-submit>{endpoint ? 'Надіслати відповідь' : 'Перевірити анкету'}</button>
     <p class="form-status" data-rsvp-status aria-live="polite"></p>

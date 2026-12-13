@@ -1,14 +1,14 @@
 import test from 'node:test';
 import { prepareRequest } from '../src/lib/rsvp.mjs';
-import { spirits } from '../src/lib/drinks.mjs';
+import { drinks } from '../src/lib/drinks.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const script = readFileSync(new URL('../integrations/google-apps-script/Code.gs', import.meta.url), 'utf8');
-const sample = { version:1, id:'a'.repeat(32), website:'', guestName:'Юлія  Тестова',
-  attendance:'yes', drinks:['Біле вино','Ігристе'], comment:'Привіт!' };
+const sample = { version:2, id:'a'.repeat(32), website:'', guestName:'Юлія  Тестова',
+  attendance:'yes', drinks:['Біле вино','Ігристе'] };
 
 // Execute the actual Apps Script with in-memory Sheets and LockService substitutes.
 function mock() {
@@ -22,6 +22,7 @@ function mock() {
   const sheetFactory = name => ({
     name, rows:[],
     getLastRow() { return this.rows.length; },
+    deleteColumn(n) { this.rows.forEach(row=>row.splice(n-1,1)); },
     setName(n) { this.name=n; },
     appendRow(row) { assert.ok(locked); this.rows.push(Array.from(row)); },
     getRange(r,c,n=1,w=1) {
@@ -29,6 +30,7 @@ function mock() {
       const result = new Proxy({
         getValues: () => data.slice(r-1,r-1+n).map(row=>row.slice(c-1,c-1+w)),
         getValue: () => data[r-1]?.[c-1],
+        setValue: value => {data[r-1][c-1]=value;return result;},
         setValues: rows => {rows.forEach((row,i)=>{data[r-1+i]=Array.from(row)});return result;},
         createTextFinder(id) {
           assert.ok(locked);
@@ -76,8 +78,8 @@ test('setupWedding створює одну таблицю, повторний з
   assert.equal(books[0].getSheets().length,2);
   const rows=books[0].getSheetByName('Відповіді').rows;
   assert.equal(rows.length,2);
-  assert.deepEqual(rows[1].slice(1,5),['Юлія Тестова','Так','Біле вино, Ігристе','Привіт!']);
-  assert.deepEqual(api.doGet(),{service:'wedding-rsvp',version:1,spirits,configured:true});
+  assert.deepEqual(rows[1].slice(1,5),['Юлія Тестова','Так','Біле вино, Ігристе',sample.id]);
+  assert.deepEqual(api.doGet(),{service:'wedding-rsvp',version:2,configured:true});
 });
 
 test('повтор після втрати підтвердження, конфлікт ID та окремий гість із тим самим ім’ям',()=>{
@@ -87,50 +89,77 @@ test('повтор після втрати підтвердження, конф�
   assert.equal(post(sample).ok,false);
   api.SpreadsheetApp.flush=()=>{};
   assert.equal(post(sample).ok,true);
-  assert.equal(post({...sample,comment:'Інший'}).error,'conflict');
-  assert.equal(post({...sample,id:'b'.repeat(32),attendance:'no',drinks:[],comment:'=1+1'}).ok,true);
+  assert.equal(post({...sample,drinks:['Ром']}).error,'conflict');
+  assert.equal(post({...sample,id:'b'.repeat(32),attendance:'no',drinks:[],guestName:'=Формула Тестова'}).ok,true);
   const rows=books[0].getSheets()[0].rows;
   assert.equal(rows.length,3);
-  assert.deepEqual(rows[2].slice(2,5),['Ні','',"'=1+1"]);
+  assert.deepEqual(rows[2].slice(1,4),["'=Формула Тестова",'Ні','']);
 });
 
 test('відхилення некоректних відповідей до запису',()=>{
   const {api,books,post}=mock();api.setupWedding();
   for (const patch of [{id:'1'}, {guestName:'Ім’я'}, {guestName:'А Б'.repeat(60)}, {website:'spam'},
-    {drinks:['???']},{drinks:'Біле вино'},{attendance:'no'},{attendance:'maybe'},{comment:'а'.repeat(1001)}])
+    {drinks:['???']},{drinks:'Біле вино'},{attendance:'no'},{attendance:'maybe'},{drinks:['Міцні напої']},{version:1}])
     assert.equal(post({...sample,...patch}).error,'invalid');
   assert.equal(api.doPost({postData:{contents:'{'}}).ok,false);
   assert.equal(books[0].getSheets()[0].rows.length,1);
 });
 
-test('чотири міцні напої зберігаються окремо, а текст гостя не змінюється',()=>{
+test('усі вісім напоїв проходять однаковий шлях від анкети до підсумку',()=>{
   const {api,books,post}=mock();
   api.setupWedding();
-  const choice = ['Віскі','Ром','Джин','Горілка'];
-  assert.deepEqual(spirits,choice);
-  const {id,version,...fields}=sample;
-  const payload=JSON.parse(prepareRequest({...fields,drinks:['Біле вино',...choice]}).body);
-  assert.deepEqual(payload.drinks,['Біле вино','Міцні напої']);
-  assert.equal(payload.comment,'Міцні напої — Віскі, Ром, Джин, Горілка\nПривіт!');
-  assert.equal(post(payload).ok,true);
-  assert.equal(post(payload).ok,true);
-  const rows=books[0].getSheetByName('Відповіді').rows;
-  assert.equal(rows.length,2);
-  assert.deepEqual(rows[1].slice(3,5),['Біле вино, Віскі, Ром, Джин, Горілка','Привіт!']);
+  const sheet=books[0].getSheets()[0];
   const summary=books[0].getSheetByName('Підсумок').rows;
-  for (const drink of choice) {
-    assert.ok(summary.some(([label,formula])=>label===drink && formula.includes(drink)));
+  assert.deepEqual(drinks,['Біле вино','Червоне вино','Ігристе','Віскі','Ром','Джин','Горілка','Без алкоголю']);
+  assert.deepEqual(summary.slice(5).map(row=>row[0]),drinks);
+  assert.match(summary[1][1],/!E2:E/);
+  for (const drink of drinks) {
+    const payload=JSON.parse(prepareRequest({...sample,drinks:[drink]}).body);
+    assert.deepEqual(Object.keys(payload).sort(),['attendance','drinks','guestName','id','version','website']);
+    assert.deepEqual(payload.drinks,[drink]);
+    assert.equal(post(payload).ok,true);
+    assert.equal(sheet.rows.at(-1)[3],drink);
+    assert.ok(summary.some(([label,formula])=>label===drink && formula.includes(drink) && formula.includes('!D2:D')));
   }
-  assert.equal(post({...sample,drinks:['Ром','Джин']}).ok,true);
-  assert.equal(rows[2][3],'Ром, Джин');
-  assert.equal(post({...payload,spirits:['інше']}).error,'invalid');
-  assert.equal(post({...payload,attendance:'no',drinks:[]}).error,'invalid');
+  const chosen=['Ігристе','Віскі','Джин','Горілка'];
+  const response=JSON.parse(prepareRequest({...sample,drinks:chosen}).body);
+  assert.equal(post(response).ok,true);
+  assert.equal(post(response).ok,true);
+  assert.equal(sheet.rows.length,10);
+  assert.equal(sheet.rows.at(-1)[3],chosen.join(', '));
+  assert.ok(sheet.rows.every(row=>row.length===6));
 });
 
-test('довгий коментар не обрізається під час підготовки анкети',()=>{
-  const {id,version,...fields}=sample;
-  assert.throws(()=>prepareRequest({...fields,drinks:['Ром'],comment:'а'.repeat(1000)}),RangeError);
-  const payload=JSON.parse(prepareRequest({...fields,drinks:['Ром'],comment:''}).body);
-  assert.equal(payload.comment,'Міцні напої — Ром');
-  assert.equal(JSON.parse(prepareRequest(fields).body).comment,fields.comment);
+test('перенесення старих назв зберігає відповіді, не вгадує невідомих напоїв та повторно не видаляє стовпці',()=>{
+  const {api,books,post}=mock();
+  api.setupWedding();
+  const sheet=books[0].getSheets()[0];
+  const input=[
+    ['Час за Києвом','Ім’я та прізвище','Присутність','Напої','Коментар','ID','Контрольна сума'],
+    [1,'Гість Перший','Так','Біле вино, Міцні напої','Міцні напої — Ром, Джин\nДовільний текст','a','h1'],
+    [2,'Гість Другий','Так','Міцні напої','Без уточнення','b','h2'],
+    [3,'Гість Третій','Ні','','Інший текст','c','h3'],
+    [4,'Гість Четвертий','Так','Віскі, Горілка','','d','h4']
+  ];
+  sheet.rows=input;
+  api.setupWedding();
+  api.setupWedding();
+  assert.deepEqual(sheet.rows,[
+    ['Час за Києвом','Ім’я та прізвище','Присутність','Напої','ID','Контрольна сума'],
+    [1,'Гість Перший','Так','Біле вино, Ром, Джин','a','h1'],
+    [2,'Гість Другий','Так','Міцні напої','b','h2'],
+    [3,'Гість Третій','Ні','','c','h3'],
+    [4,'Гість Четвертий','Так','Віскі, Горілка','d','h4']
+  ]);
+  assert.equal(post(sample).ok,true);
+  assert.equal(sheet.rows.at(-1)[4],sample.id);
+});
+
+test('якщо заголовки змінені, оновлення зупиняється без видалення даних',()=>{
+  const {api,books}=mock();
+  api.setupWedding();
+  const sheet=books[0].getSheets()[0];
+  sheet.rows[0].splice(4,0,'Власна колонка');
+  assert.throws(()=>api.setupWedding(),/заголовки/);
+  assert.equal(sheet.rows[0][4],'Власна колонка');
 });

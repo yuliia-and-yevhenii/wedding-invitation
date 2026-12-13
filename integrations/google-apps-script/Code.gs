@@ -2,11 +2,9 @@
 // У редакторі запустіть лише setupWedding. Запити гостей обробляє doPost.
 const RSVP_KEY = 'WEDDING_SPREADSHEET_ID';
 const TAB = 'Відповіді';
-const SPIRITS = ['Віскі', 'Ром', 'Джин', 'Горілка'];
-const OPTIONS = ['Біле вино', 'Червоне вино', 'Ігристе', ...SPIRITS, 'Без алкоголю'];
-const LEGACY = 'Міцні напої';
-const ACCEPTED = [...OPTIONS, LEGACY];
-const HEADERS = ['Час за Києвом', 'Ім’я та прізвище', 'Присутність', 'Напої', 'Коментар', 'ID', 'Контрольна сума'];
+const OPTIONS = ['Біле вино', 'Червоне вино', 'Ігристе', 'Віскі', 'Ром', 'Джин', 'Горілка', 'Без алкоголю'];
+const HEADERS = ['Час за Києвом', 'Ім’я та прізвище', 'Присутність', 'Напої', 'ID', 'Контрольна сума'];
+const SCHEMA_KEY = 'WEDDING_SCHEMA';
 
 function setupWedding() {
   const lock = LockService.getScriptLock();
@@ -28,34 +26,30 @@ function setupWedding() {
       sheet.setName(TAB);
     }
     if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+    upgradeSheet_(sheet);
     checkHeaders_(sheet);
     sheet.setFrozenRows(1);
     sheet.setTabColor('#58613f');
     sheet.setRowHeight(1, 38);
-    sheet.getRange('A1:G1').setBackground('#424c33').setFontColor('#ffffff').setFontWeight('bold');
-    [170,240,135,270,360,260,300].forEach((width,i) => sheet.setColumnWidth(i+1,width));
+    sheet.getRange('A1:F1').setBackground('#424c33').setFontColor('#ffffff').setFontWeight('bold');
+    [170,240,135,365,260,300].forEach((width,i) => sheet.setColumnWidth(i+1,width));
     sheet.getRange('A2:A').setNumberFormat('dd.MM.yyyy HH:mm:ss');
-    sheet.getRange('B2:G').setNumberFormat('@');
-    sheet.getRange('A2:E').setWrap(true).setVerticalAlignment('middle');
-    sheet.hideColumns(6,2);
-    if (!sheet.getFilter()) sheet.getRange('A1:G').createFilter();
+    sheet.getRange('B2:F').setNumberFormat('@');
+    sheet.getRange('A2:D').setWrap(true).setVerticalAlignment('middle');
+    sheet.hideColumns(5,2);
+    if (!sheet.getFilter()) sheet.getRange('A1:F').createFilter();
 
     const totals = book.getSheetByName('Підсумок') || book.insertSheet('Підсумок');
     const rows = [
       ['Юлія та Євгеній · 10 липня 2027', 'Кількість'],
-      ['Відповіли', "=COUNTA('Відповіді'!F2:F)"],
+      ['Відповіли', "=COUNTA('Відповіді'!E2:E)"],
       ['Будуть', "=COUNTIF('Відповіді'!C2:C,\"Так\")"],
       ['Не зможуть прийти', "=COUNTIF('Відповіді'!C2:C,\"Ні\")"],
       ['Вибір напоїв', 'Гостей']
     ];
-    OPTIONS.forEach(drink => {
-      let count = `=COUNTIF('Відповіді'!D2:D,"*${drink}*")`;
-      // Earlier deployments wrote exact choices on the first line of column E.
-      if (SPIRITS.includes(drink)) {
-        count += `+SUMPRODUCT(N(REGEXMATCH('Відповіді'!D2:D&"","Міцні напої")),N(REGEXMATCH('Відповіді'!E2:E&"","^Міцні напої — [^\\n]*${drink}")))`;
-      }
-      rows.push([drink, count]);
-    });
+    for (const drink of OPTIONS) {
+      rows.push([drink, `=COUNTIF('Відповіді'!D2:D,"*${drink}*")`]);
+    }
     totals.getRange(1,1,rows.length,2).setValues(rows).setVerticalAlignment('middle');
     totals.setColumnWidth(1,300);
     totals.setColumnWidth(2,120);
@@ -66,10 +60,44 @@ function setupWedding() {
       .setBackground('#424c33').setFontColor('#ffffff').setFontWeight('bold'));
     totals.getRange('A2:B4').setBackground('#f5efe2');
     SpreadsheetApp.flush();
+    props.setProperty(SCHEMA_KEY, '2');
     console.log('Таблиця для вас: ' + book.getUrl());
   } finally {
     lock.releaseLock();
   }
+}
+
+// Одноразове оновлення попередньої структури. Інші колонки не змінюємо.
+function upgradeSheet_(sheet) {
+  const old = HEADERS.slice();
+  old.splice(4,0,'Коментар');
+  const header = sheet.getRange(1,1,1,old.length).getValues()[0];
+  if (!old.every((title,i) => header[i] === title)) return;
+
+  const count = sheet.getLastRow() - 1;
+  if (count > 0) {
+    const changes = [];
+    const rows = sheet.getRange(2,4,count,2).getValues();
+    rows.forEach(([current, note],i) => {
+      const chosen = String(current).split(', ');
+      const first = String(note).split(/\r?\n/)[0];
+      const prefix = 'Міцні напої — ';
+      if (!chosen.includes('Міцні напої') || !first.startsWith(prefix)) return;
+      const extra = first.slice(prefix.length).split(', ');
+      if (!extra.every(d => OPTIONS.includes(d)) ||
+          !chosen.every(d => d === 'Міцні напої' || OPTIONS.includes(d))) {
+        throw new Error('Перевірте назви напоїв у рядку ' + (i+2) + '.');
+      }
+      const drinks = OPTIONS.filter(d => chosen.includes(d) || extra.includes(d));
+      changes.push([i+2, drinks.join(', ')]);
+    });
+    for (const [row,value] of changes) sheet.getRange(row,4).setValue(value);
+    SpreadsheetApp.flush();
+  }
+  const filter = sheet.getFilter();
+  if (filter) filter.remove();
+  sheet.deleteColumn(5);
+  SpreadsheetApp.flush();
 }
 
 function checkHeaders_(sheet) {
@@ -85,33 +113,23 @@ function json_(data) {
 
 // Перевірка стану не повертає ані посилання на таблицю, ані даних гостей.
 function doGet() {
-  return json_({service:'wedding-rsvp', version:1, spirits:SPIRITS,
-    configured: !!PropertiesService.getScriptProperties().getProperty(RSVP_KEY)});
+  const props = PropertiesService.getScriptProperties();
+  return json_({service:'wedding-rsvp', version:2,
+    configured: !!props.getProperty(RSVP_KEY) && props.getProperty(SCHEMA_KEY) === '2'});
 }
 
 function validate_(data) {
-  if (!data || data.version !== 1 || data.website !== '' ||
+  if (!data || data.version !== 2 || data.website !== '' ||
       typeof data.id !== 'string' || !/^[a-f0-9]{32}$/.test(data.id) ||
       typeof data.guestName !== 'string' || data.guestName.length > 120 ||
-      typeof data.comment !== 'string' || data.comment.length > 1000 ||
-      /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(data.guestName + data.comment) ||
+      /[\u0000-\u001f]/.test(data.guestName) ||
       !['yes','no'].includes(data.attendance) || !Array.isArray(data.drinks) ||
-      data.drinks.length > ACCEPTED.length || data.drinks.some(d => !ACCEPTED.includes(d)) ||
+      data.drinks.length > OPTIONS.length || data.drinks.some(d => !OPTIONS.includes(d)) ||
       (data.attendance === 'no' && data.drinks.length)) return null;
   const parts = data.guestName.trim().split(/\s+/u);
   if (parts.length < 2 || !parts.every(part => /\p{L}/u.test(part))) return null;
-  let drinks = data.drinks;
-  let comment = data.comment;
-  if (data.spirits !== undefined) {
-    if (!Array.isArray(data.spirits) || !data.spirits.length || !drinks.includes(LEGACY)
-        || data.spirits.length > SPIRITS.length || data.spirits.some(d => !SPIRITS.includes(d))) return null;
-    const prefix = LEGACY + ' — ' + data.spirits.join(', ');
-    if (comment !== prefix && !comment.startsWith(prefix + '\n')) return null;
-    drinks = drinks.filter(d => d !== LEGACY).concat(data.spirits);
-    comment = comment.slice(prefix.length);
-  }
   return [parts.join(' '), data.attendance === 'yes' ? 'Так' : 'Ні',
-    ACCEPTED.filter(d => drinks.includes(d)).join(', '), comment.trim()];
+    OPTIONS.filter(d => data.drinks.includes(d)).join(', ')];
 }
 
 function literal_(value) {
@@ -140,10 +158,10 @@ function doPost(e) {
     const sheet = SpreadsheetApp.openById(id).getSheetByName(TAB);
     checkHeaders_(sheet);
     const last = sheet.getLastRow();
-    const found = last > 1 && sheet.getRange(2,6,last-1,1)
+    const found = last > 1 && sheet.getRange(2,5,last-1,1)
       .createTextFinder(data.id).matchEntireCell(true).matchCase(true).findNext();
     if (found) {
-      if (sheet.getRange(found.getRow(),7).getValue() !== hash)
+      if (sheet.getRange(found.getRow(),6).getValue() !== hash)
         return json_({ok:false, error:'conflict'});
       return json_({ok:true, id:data.id});
     }
@@ -155,7 +173,7 @@ function doPost(e) {
     cache.put(key, String(count+1), 120);
     sheet.appendRow([new Date()].concat(fields.map(literal_), [data.id,hash]));
     SpreadsheetApp.flush();
-    if (sheet.getRange(last+1,6).getValue() !== data.id)
+    if (sheet.getRange(last+1,5).getValue() !== data.id)
       return json_({ok:false, error:'unavailable'});
     return json_({ok:true, id:data.id});
   } catch (_) {

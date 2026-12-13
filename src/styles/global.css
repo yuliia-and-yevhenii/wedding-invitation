@@ -43,7 +43,7 @@ dd { margin: 0; }
 picture, img { display: block; }
 img { max-width: 100%; height: auto; }
 a { color: inherit; }
-button, input, textarea { font: inherit; }
+button, input { font: inherit; }
 [hidden] { display: none !important; }
 :focus-visible { outline: 2px solid #8f572c; outline-offset: 5px; }
 section[id] { scroll-margin-top: 24px; }
@@ -379,7 +379,7 @@ section[id] { scroll-margin-top: 24px; }
 }
 .form-field { padding: 0; margin: 0 0 19px; border: 0; min-inline-size: 0; }
 .form-field > label, .form-field legend { display: block; font-size: 1.23rem; font-weight: 700; line-height: 1.26; margin-bottom: 7px; padding: 0; }
-.form-field input[type="text"], .form-field textarea {
+.form-field input[type="text"] {
   display: block;
   width: 100%;
   min-height: 48px;
@@ -390,9 +390,7 @@ section[id] { scroll-margin-top: 24px; }
   padding: 8px 11px;
   font-size: 1.2rem;
 }
-.form-field textarea { min-height: 92px; resize: vertical; }
-.form-field :is(input, textarea)[aria-invalid="true"] { border-color: #8c3127; }
-.optional { color: var(--secondary); font-size: .92em; font-weight: 500; }
+.form-field input[aria-invalid="true"] { border-color: #8c3127; }
 .choice-list { display: flex; flex-wrap: wrap; column-gap: 20px; }
 .drink-choices {
   display: grid;

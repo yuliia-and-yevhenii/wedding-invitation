@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { prepareRequest, submitRsvp } from '../src/lib/rsvp.mjs';
 
-const fields = { guestName:'Тест Перевірка', attendance:'yes', drinks:[], comment:'', website:'' };
+const fields = { guestName:'Тест Перевірка', attendance:'yes', drinks:[], website:'' };
 
 test('незмінена анкета повторюється з попереднім ID', () => {
   const first = prepareRequest(fields);
