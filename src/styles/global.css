@@ -369,6 +369,14 @@ section[id] { scroll-margin-top: 24px; }
   font-size: 1.06rem;
 }
 .rsvp-form { width: 100%; max-width: 570px; }
+.rsvp-fields { padding: 0; margin: 0; border: 0; min-inline-size: 0; }
+.rsvp-extra { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; pointer-events: none; }
+.rsvp-form [data-another] { margin-top: 20px; }
+.rsvp-form .form-status[data-state="error"] { color: #852e26; }
+.rsvp-form .form-status[data-state="saved"] {
+  font-size: 1.35rem; margin: 0; padding: 22px; background: #eee7d685;
+  border-inline-start: 2px solid var(--olive);
+}
 .form-field { padding: 0; margin: 0 0 19px; border: 0; min-inline-size: 0; }
 .form-field > label, .form-field legend { display: block; font-size: 1.23rem; font-weight: 700; line-height: 1.26; margin-bottom: 7px; padding: 0; }
 .form-field input[type="text"], .form-field textarea {
