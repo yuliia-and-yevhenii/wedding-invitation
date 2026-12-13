@@ -1,35 +1,49 @@
 ---
 import { Picture } from 'astro:assets';
-const { hero, names, event, dateLabel } = Astro.props;
+import '../styles/envelope.css';
+
+const { hero, names, event } = Astro.props;
+const date = event.setLocale('uk').toFormat('d MMMM yyyy');
+const hour = event.toFormat('HH:mm');
+
+// Stable, slightly irregular deckled edges around the cotton paper.
+const edge = [[0,0,100,0],[100,0,0,100],[100,100,-100,0],[0,100,0,-100]]
+  .flatMap(([x,y,dx,dy], side) => Array.from({ length: 108 }, (_,i) => {
+    const depth = 0.0029 * Math.sin(31.7 * (i + 11 * side) ** 2) ** 2;
+    return ((x + dx*i/108 - dy*depth).toFixed(2) + '% ' +
+      (y + dy*i/108 + dx*depth).toFixed(2) + '%');
+  })).join(',');
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <Picture
-    src={hero.image}
-    formats={['avif']} fallbackFormat="webp"
-    widths={[480, 768, 1200, 1672]}
-    sizes="100vw"
-    alt={hero.alt}
-    loading="eager"
-    fetchpriority="high"
-    class="hero-photo"
-  />
-  <div class="hero-inner">
-    <div class="medallion">
-      <div class="medallion-paper" aria-hidden="true"></div>
-      <div class="medallion-content">
-        <p class="hero-kicker">Запрошення на весілля</p>
-        <img class="hero-flourish" src="/decor/botanical.png" alt="" width="160" height="92" />
-        <h1 id="hero-title" aria-label={names.join(' та ')}>
-          <span>{names[0]}</span>
-          <span class="name-join">та</span>
-          <span>{names[1]}</span>
-        </h1>
-        <div class="hero-date">
-          <time datetime={event.toISO()}>{dateLabel}</time>
+  <div class="hero-scene">
+    <Picture src={hero.image} formats={['avif']} fallbackFormat="webp"
+      widths={[640, 960, 1280, hero.image.width]} sizes="100vw"
+      alt={hero.alt} loading="eager" fetchpriority="high" class="hero-photo" />
+    <div class="env-group">
+      <div class="env-case">
+        <div class="env-sheet">
+          <div class="env-invitation" style={{clipPath: 'polygon(' + edge + ')'}}>
+            <img class="env-callas" src="/decor/botanical.png" alt="" width="160" height="92" />
+            <p class="env-caption">Запрошення на весілля</p>
+            <h1 id="hero-title" class="env-names" aria-label={names.join(' та ')}>
+              <span>{names[0]}</span> <small>та</small> <span>{names[1]}</span>
+            </h1>
+            <div class="env-ornament" aria-hidden="true"></div>
+            <time datetime={event.toISO()}>{date} <span>о {hour}</span></time>
+          </div>
+        </div>
+        <div class="env-folds" aria-hidden="true">
+          <div class="env-tip env-top"></div>
+          <div class="env-tip env-bottom"></div>
+          <div class="env-wing env-right"></div>
+          <div class="env-wing env-left"></div>
         </div>
       </div>
+      <a href="#open-letter" class="env-hint">Гортайте вниз<span aria-hidden="true"></span></a>
     </div>
   </div>
-  <a class="scroll-cue" href="#invitation">Гортайте вниз <span aria-hidden="true"></span></a>
-  <p class="hero-caption">{hero.caption}</p>
+  <div id="open-letter" aria-hidden="true"></div>
 </section>
+<script>
+  import '../scripts/envelope.js';
+</script>

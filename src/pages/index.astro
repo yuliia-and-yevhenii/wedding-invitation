@@ -17,7 +17,7 @@ const event = weddingDate(wedding);
 const dateLabel = event.toFormat('dd.MM.yyyy');
 ---
 <InvitationLayout dateLabel={dateLabel}>
-  <Hero hero={wedding.hero} names={wedding.names} event={event} dateLabel={dateLabel} />
+  <Hero hero={wedding.hero} names={wedding.names} event={event} />
   <Invitation invitation={wedding.invitation} callas={wedding.decor.callas} />
   <WeddingDate event={event} />
   <Venue venue={wedding.venue} />

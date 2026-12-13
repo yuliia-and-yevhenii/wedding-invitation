@@ -1,4 +1,4 @@
-import garden from '../assets/garden.webp';
+import pavilion from '../assets/pavilion.png';
 import venuePhoto from '../assets/venue.webp';
 import couple from '../assets/couple.webp';
 import callas from '../assets/callas.webp';
@@ -9,9 +9,8 @@ export const wedding = {
   startTime: '14:00',
   timeZone: 'Europe/Kyiv',
   hero: {
-    image: garden,
-    alt: 'Зелений сад зі старовинною кам’яною садибою',
-    caption: 'Ілюстративне фото локації',
+    image: pavilion,
+    alt: 'Весільний павільйон серед сосен у вечірньому світлі',
   },
   invitation: 'Запрошуємо вас розділити з нами один із найважливіших днів нашого життя. Ми будемо щасливі бачити вас поруч у цей особливий день.',
   venue: {
