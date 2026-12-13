@@ -45,7 +45,7 @@ export const wedding = {
     text: 'Поділіться фото й відео зі свята в нашому спільному Telegram-чаті. Так усі зможуть повернутися до улюблених моментів цього дня.',
   },
   rsvp: {
-    endpoint: null,
+    endpoint: 'https://script.google.com/macros/s/AKfycbxSQrffu_DZB13cDdjG0acv2AZud195a6h3ph37w9ui9WsvpbkT31HfiyOxW4i1j4IR/exec',
     deadline: null,
     drinks: ['Біле вино', 'Червоне вино', 'Ігристе', 'Міцні напої', 'Без алкоголю'],
   },
