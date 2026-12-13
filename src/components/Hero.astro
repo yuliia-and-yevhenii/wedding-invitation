@@ -23,7 +23,7 @@ const edge = [[0,0,100,0],[100,0,0,100],[100,100,-100,0],[0,100,0,-100]]
       <div class="env-case">
         <div class="env-sheet">
           <div class="env-invitation" style={{clipPath: 'polygon(' + edge + ')'}}>
-            <img class="env-callas" src="/decor/botanical.png" alt="" width="160" height="92" />
+            <img class="env-callas" src={`${import.meta.env.BASE_URL}decor/botanical.png`} alt="" width="160" height="92" />
             <p class="env-caption">Запрошення на весілля</p>
             <h1 id="hero-title" class="env-names" aria-label={names.join(' та ')}>
               <span>{names[0]}</span> <small>та</small> <span>{names[1]}</span>

@@ -8,7 +8,7 @@ const { closing, names } = Astro.props;
     {closing.caption && <figcaption>{closing.caption}</figcaption>}
   </figure>
   <div class="closing-copy" data-reveal>
-    <img src="/decor/botanical.png" alt="" width="142" height="82" loading="lazy" />
+    <img src={`${import.meta.env.BASE_URL}decor/botanical.png`} alt="" width="142" height="82" loading="lazy" />
     <p class="eyebrow">З любов’ю</p>
     <h2 class="script-heading" id="closing-title">{names.join(' та ')}</h2>
     <div class="contacts">

@@ -24,9 +24,9 @@ const [first, second] = wedding.names.map(name => name[0]);
     <meta property="og:locale" content="uk_UA" />
     {social.siteUrl && <meta property="og:url" content={social.siteUrl} />}
     {social.imageUrl && <meta property="og:image" content={social.imageUrl} />}
-    <link rel="icon" type="image/png" href="/decor/favicon.png" />
-    <link rel="preload" href="/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/png" href={`${import.meta.env.BASE_URL}decor/favicon.png`} />
+    <link rel="preload" href={`${import.meta.env.BASE_URL}fonts/great-vibes.woff2`} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={`${import.meta.env.BASE_URL}fonts/cormorant-garamond.woff2`} as="font" type="font/woff2" crossorigin />
   </head>
   <body id="top">
     <a class="skip-link" href="#invitation">До запрошення</a>

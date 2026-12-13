@@ -4,7 +4,7 @@ const { chat } = Astro.props;
 <section class="chat" aria-labelledby="chat-title">
   <div class="section-shell chat-inner" data-reveal>
     <div class="chat-ornament" aria-hidden="true">
-      <img src="/decor/botanical.png" alt="" width="212" height="122" loading="lazy" />
+      <img src={`${import.meta.env.BASE_URL}decor/botanical.png`} alt="" width="212" height="122" loading="lazy" />
     </div>
     <div class="chat-copy">
       <h2 class="script-heading" id="chat-title">Весільний чат</h2>

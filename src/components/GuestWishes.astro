@@ -3,12 +3,12 @@ const { wishes } = Astro.props;
 ---
 <section class="wishes section-shell" aria-labelledby="wishes-title">
   <div class="wishes-heading" data-reveal>
-    <img src="/decor/bow.webp" alt="" width="180" height="113" />
+    <img src={`${import.meta.env.BASE_URL}decor/bow.webp`} alt="" width="180" height="113" />
     <h2 class="script-heading" id="wishes-title">Побажання</h2>
   </div>
   <ul class="wishes-list" data-reveal>
     {wishes.map(wish => <li>
-      <img src={`/decor/${wish.illustration}.png`} alt="" width="94" height="72" loading="lazy" />
+      <img src={`${import.meta.env.BASE_URL}decor/${wish.illustration}.png`} alt="" width="94" height="72" loading="lazy" />
       <h3>{wish.title}</h3>
       <p>{wish.text ?? 'Побажання додамо згодом.'}</p>
     </li>)}
