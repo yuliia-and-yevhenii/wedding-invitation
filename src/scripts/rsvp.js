@@ -97,9 +97,13 @@ form.addEventListener('submit', async (event) => {
     status.focus({ preventScroll: true });
     status.scrollIntoView({ block: 'nearest' });
   } catch (error) {
-    report('error', error.message === 'invalid'
-      ? 'Перевірте заповнені поля та спробуйте ще раз.'
-      : 'Не вдалося підтвердити запис. Поля залишилися заповненими. Спробуйте надіслати ще раз.');
+    if (error instanceof RangeError) {
+      report('error', `Для вибраних напоїв скоротіть коментар до ${error.message} символів.`);
+    } else {
+      report('error', error.message === 'invalid'
+        ? 'Перевірте заповнені поля та спробуйте ще раз.'
+        : 'Не вдалося підтвердити запис. Поля залишилися заповненими. Спробуйте надіслати ще раз.');
+    }
     fields.disabled = false;
     submit.disabled = false;
     submit.textContent = 'Повторити надсилання';

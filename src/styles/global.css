@@ -394,6 +394,14 @@ section[id] { scroll-margin-top: 24px; }
 .form-field :is(input, textarea)[aria-invalid="true"] { border-color: #8c3127; }
 .optional { color: var(--secondary); font-size: .92em; font-weight: 500; }
 .choice-list { display: flex; flex-wrap: wrap; column-gap: 20px; }
+.drink-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 10px;
+}
+@media (min-width: 1100px) {
+  .drink-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 .choice-list label { display: flex; align-items: center; gap: 7px; min-height: 44px; font-size: 1.13rem; cursor: pointer; }
 .choice-list input { width: 17px; height: 17px; flex: 0 0 17px; margin: 0; accent-color: var(--olive-dark); }
 .field-error { color: #852e26; font-size: 1.06rem; margin-top: 3px; }

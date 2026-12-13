@@ -2,7 +2,10 @@
 // У редакторі запустіть лише setupWedding. Запити гостей обробляє doPost.
 const RSVP_KEY = 'WEDDING_SPREADSHEET_ID';
 const TAB = 'Відповіді';
-const OPTIONS = ['Біле вино', 'Червоне вино', 'Ігристе', 'Міцні напої', 'Без алкоголю'];
+const SPIRITS = ['Віскі', 'Ром', 'Джин', 'Горілка'];
+const OPTIONS = ['Біле вино', 'Червоне вино', 'Ігристе', ...SPIRITS, 'Без алкоголю'];
+const LEGACY = 'Міцні напої';
+const ACCEPTED = [...OPTIONS, LEGACY];
 const HEADERS = ['Час за Києвом', 'Ім’я та прізвище', 'Присутність', 'Напої', 'Коментар', 'ID', 'Контрольна сума'];
 
 function setupWedding() {
@@ -45,7 +48,14 @@ function setupWedding() {
       ['Не зможуть прийти', "=COUNTIF('Відповіді'!C2:C,\"Ні\")"],
       ['Вибір напоїв', 'Гостей']
     ];
-    OPTIONS.forEach(drink => rows.push([drink, "=COUNTIF('Відповіді'!D2:D,\"*" + drink + "*\")"]));
+    OPTIONS.forEach(drink => {
+      let count = `=COUNTIF('Відповіді'!D2:D,"*${drink}*")`;
+      // Earlier deployments wrote exact choices on the first line of column E.
+      if (SPIRITS.includes(drink)) {
+        count += `+SUMPRODUCT(N(REGEXMATCH('Відповіді'!D2:D&"","Міцні напої")),N(REGEXMATCH('Відповіді'!E2:E&"","^Міцні напої — [^\\n]*${drink}")))`;
+      }
+      rows.push([drink, count]);
+    });
     totals.getRange(1,1,rows.length,2).setValues(rows).setVerticalAlignment('middle');
     totals.setColumnWidth(1,300);
     totals.setColumnWidth(2,120);
@@ -75,7 +85,7 @@ function json_(data) {
 
 // Перевірка стану не повертає ані посилання на таблицю, ані даних гостей.
 function doGet() {
-  return json_({service:'wedding-rsvp', version:1,
+  return json_({service:'wedding-rsvp', version:1, spirits:SPIRITS,
     configured: !!PropertiesService.getScriptProperties().getProperty(RSVP_KEY)});
 }
 
@@ -86,12 +96,22 @@ function validate_(data) {
       typeof data.comment !== 'string' || data.comment.length > 1000 ||
       /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(data.guestName + data.comment) ||
       !['yes','no'].includes(data.attendance) || !Array.isArray(data.drinks) ||
-      data.drinks.length > OPTIONS.length || data.drinks.some(d => !OPTIONS.includes(d)) ||
+      data.drinks.length > ACCEPTED.length || data.drinks.some(d => !ACCEPTED.includes(d)) ||
       (data.attendance === 'no' && data.drinks.length)) return null;
   const parts = data.guestName.trim().split(/\s+/u);
   if (parts.length < 2 || !parts.every(part => /\p{L}/u.test(part))) return null;
+  let drinks = data.drinks;
+  let comment = data.comment;
+  if (data.spirits !== undefined) {
+    if (!Array.isArray(data.spirits) || !data.spirits.length || !drinks.includes(LEGACY)
+        || data.spirits.length > SPIRITS.length || data.spirits.some(d => !SPIRITS.includes(d))) return null;
+    const prefix = LEGACY + ' — ' + data.spirits.join(', ');
+    if (comment !== prefix && !comment.startsWith(prefix + '\n')) return null;
+    drinks = drinks.filter(d => d !== LEGACY).concat(data.spirits);
+    comment = comment.slice(prefix.length);
+  }
   return [parts.join(' '), data.attendance === 'yes' ? 'Так' : 'Ні',
-    OPTIONS.filter(d => data.drinks.includes(d)).join(', '), data.comment.trim()];
+    ACCEPTED.filter(d => drinks.includes(d)).join(', '), comment.trim()];
 }
 
 function literal_(value) {

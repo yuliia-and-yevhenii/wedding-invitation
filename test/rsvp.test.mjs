@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { prepareRequest } from '../src/lib/rsvp.mjs';
+import { spirits } from '../src/lib/drinks.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
@@ -75,7 +77,7 @@ test('setupWedding створює одну таблицю, повторний з
   const rows=books[0].getSheetByName('Відповіді').rows;
   assert.equal(rows.length,2);
   assert.deepEqual(rows[1].slice(1,5),['Юлія Тестова','Так','Біле вино, Ігристе','Привіт!']);
-  assert.deepEqual(api.doGet(),{service:'wedding-rsvp',version:1,configured:true});
+  assert.deepEqual(api.doGet(),{service:'wedding-rsvp',version:1,spirits,configured:true});
 });
 
 test('повтор після втрати підтвердження, конфлікт ID та окремий гість із тим самим ім’ям',()=>{
@@ -99,4 +101,36 @@ test('відхилення некоректних відповідей до за
     assert.equal(post({...sample,...patch}).error,'invalid');
   assert.equal(api.doPost({postData:{contents:'{'}}).ok,false);
   assert.equal(books[0].getSheets()[0].rows.length,1);
+});
+
+test('чотири міцні напої зберігаються окремо, а текст гостя не змінюється',()=>{
+  const {api,books,post}=mock();
+  api.setupWedding();
+  const choice = ['Віскі','Ром','Джин','Горілка'];
+  assert.deepEqual(spirits,choice);
+  const {id,version,...fields}=sample;
+  const payload=JSON.parse(prepareRequest({...fields,drinks:['Біле вино',...choice]}).body);
+  assert.deepEqual(payload.drinks,['Біле вино','Міцні напої']);
+  assert.equal(payload.comment,'Міцні напої — Віскі, Ром, Джин, Горілка\nПривіт!');
+  assert.equal(post(payload).ok,true);
+  assert.equal(post(payload).ok,true);
+  const rows=books[0].getSheetByName('Відповіді').rows;
+  assert.equal(rows.length,2);
+  assert.deepEqual(rows[1].slice(3,5),['Біле вино, Віскі, Ром, Джин, Горілка','Привіт!']);
+  const summary=books[0].getSheetByName('Підсумок').rows;
+  for (const drink of choice) {
+    assert.ok(summary.some(([label,formula])=>label===drink && formula.includes(drink)));
+  }
+  assert.equal(post({...sample,drinks:['Ром','Джин']}).ok,true);
+  assert.equal(rows[2][3],'Ром, Джин');
+  assert.equal(post({...payload,spirits:['інше']}).error,'invalid');
+  assert.equal(post({...payload,attendance:'no',drinks:[]}).error,'invalid');
+});
+
+test('довгий коментар не обрізається під час підготовки анкети',()=>{
+  const {id,version,...fields}=sample;
+  assert.throws(()=>prepareRequest({...fields,drinks:['Ром'],comment:'а'.repeat(1000)}),RangeError);
+  const payload=JSON.parse(prepareRequest({...fields,drinks:['Ром'],comment:''}).body);
+  assert.equal(payload.comment,'Міцні напої — Ром');
+  assert.equal(JSON.parse(prepareRequest(fields).body).comment,fields.comment);
 });

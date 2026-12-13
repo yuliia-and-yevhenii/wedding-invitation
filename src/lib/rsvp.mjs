@@ -1,10 +1,12 @@
+import { encodeDrinks } from './drinks.mjs';
+
 // Keep the retry key in memory only. No guest data is stored on the device.
 export function prepareRequest(fields, previous) {
   const payload = JSON.stringify(fields);
   if (previous?.payload === payload) return previous;
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   const id = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
-  return { id, payload, body: JSON.stringify({ ...fields, version: 1, id }) };
+  return { id, payload, body: JSON.stringify({ ...encodeDrinks(fields), version: 1, id }) };
 }
 
 export async function submitRsvp(endpoint, request, timeout = 25000) {
