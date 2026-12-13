@@ -1,0 +1,42 @@
+---
+const { rsvp } = Astro.props;
+---
+<section class="section-shell rsvp" id="rsvp" aria-labelledby="rsvp-title">
+  <div class="rsvp-copy" data-reveal>
+    <h2 class="script-heading" id="rsvp-title">Чи будете з нами?</h2>
+    <p>Будь ласка, підтвердьте, чи зможете розділити з нами цей день.</p>
+    {rsvp.deadline && <p class="rsvp-deadline">Чекаємо на вашу відповідь до <time datetime={rsvp.deadline}>{rsvp.deadline}</time>.</p>}
+    <p class="draft-note" id="rsvp-draft">Анкета для перегляду. Збір відповідей ще не підключено.</p>
+  </div>
+  <form class="rsvp-form" data-rsvp aria-describedby="rsvp-draft" novalidate data-reveal>
+    <div class="form-field">
+      <label for="guest-name">Ім’я та прізвище <span aria-hidden="true">*</span></label>
+      <input id="guest-name" name="guestName" type="text" autocomplete="name" maxlength="120" required aria-describedby="name-error" />
+      <p id="name-error" class="field-error" hidden></p>
+    </div>
+    <fieldset class="form-field" aria-describedby="attendance-error">
+      <legend>Чи зможете ви бути присутніми? <span aria-hidden="true">*</span></legend>
+      <div class="choice-list attendance-choices">
+        <label><input type="radio" name="attendance" value="yes" required /> <span>Так, з радістю</span></label>
+        <label><input type="radio" name="attendance" value="no" /> <span>На жаль, не зможу</span></label>
+      </div>
+      <p id="attendance-error" class="field-error" hidden></p>
+    </fieldset>
+    <fieldset class="form-field" data-drinks hidden disabled>
+      <legend>Яким напоям віддаєте перевагу?</legend>
+      <div class="choice-list drink-choices">
+        {rsvp.drinks.map(drink => <label><input type="checkbox" name="drinks" value={drink} /> <span>{drink}</span></label>)}
+      </div>
+    </fieldset>
+    <div class="form-field">
+      <label for="guest-comment">Коментар <span class="optional">(необов’язково)</span></label>
+      <textarea id="guest-comment" name="comment" rows="3" maxlength="1000"></textarea>
+    </div>
+    <button class="button button-solid" type="submit" disabled data-rsvp-submit>Перевірити анкету</button>
+    <p class="form-status" data-rsvp-status aria-live="polite"></p>
+    <noscript><p>Для перевірки анкети увімкніть JavaScript.</p></noscript>
+  </form>
+  <script>
+    import '../scripts/rsvp.js';
+  </script>
+</section>

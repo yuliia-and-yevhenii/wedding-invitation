@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+const { dressCode, callas } = Astro.props;
+---
+<section class="dark-section dress-code" id="dress-code" aria-labelledby="dress-title">
+  <div class="section-shell dress-inner">
+    <div class="dress-frame" data-reveal>
+      <div class="brass-frame" aria-hidden="true"></div>
+      <h2 class="script-heading" id="dress-title" lang="en">Dress code</h2>
+      <Image src={callas} alt="" class="dress-callas" width={420} format="webp" />
+    </div>
+    <div class="dress-copy" data-reveal>
+      <p>{dressCode.text}</p>
+      {dressCode.isExample && <p class="eyebrow">Демонстраційна палітра</p>}
+      <ul class="swatches" aria-label="Кольори дрес-коду">
+        {dressCode.colors.map(color => (
+          <li style={`--swatch: ${color.hex}`}>
+            <span class="swatch" aria-hidden="true"></span>
+            <span>{color.name}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

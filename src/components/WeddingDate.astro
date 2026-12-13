@@ -1,0 +1,25 @@
+---
+const { event } = Astro.props;
+const month = event.setLocale('uk').toFormat('LLLL');
+const days = [-2, -1, 0, 1, 2].map(offset => event.plus({ days: offset }));
+const weekday = event.setLocale('uk').toFormat('cccc');
+---
+<section class="calendar" aria-labelledby="calendar-title">
+  <div class="section-shell calendar-inner" data-reveal>
+    <div class="calendar-title">
+      <h2 class="script-heading" id="calendar-title">{month}</h2>
+      <time datetime={event.toISODate()}>{weekday} · {event.toFormat('dd.MM.yyyy')}</time>
+    </div>
+    <ol class="date-strip" aria-label="Дні весільного тижня">
+      {days.map(day => (
+        <li class:list={['date-day', { 'is-wedding': day.hasSame(event, 'day') }]}>
+          <time
+            datetime={day.toISODate()}
+            aria-current={day.hasSame(event, 'day') ? 'date' : undefined}
+            aria-label={day.hasSame(event, 'day') ? `${day.setLocale('uk').toFormat('d MMMM')}, день весілля` : undefined}
+          >{day.day}</time>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

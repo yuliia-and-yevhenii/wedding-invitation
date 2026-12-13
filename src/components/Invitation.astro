@@ -1,0 +1,12 @@
+---
+import { Image } from 'astro:assets';
+const { invitation, callas } = Astro.props;
+---
+<section class="story section-shell" id="invitation" aria-labelledby="story-title">
+  <div class="story-copy" data-reveal>
+    <p class="eyebrow">Дорогі рідні та друзі</p>
+    <h2 class="script-heading" id="story-title">Ми одружуємося!</h2>
+    <p>{invitation}</p>
+  </div>
+  <Image src={callas} alt="" class="story-callas" width={500} format="webp" />
+</section>

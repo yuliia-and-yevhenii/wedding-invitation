@@ -1,0 +1,25 @@
+---
+const { event } = Astro.props;
+const units = [
+  { key: 'days', label: 'днів' },
+  { key: 'hours', label: 'годин' },
+  { key: 'minutes', label: 'хвилин' },
+  { key: 'seconds', label: 'секунд' },
+];
+---
+<section class="dark-section countdown" aria-labelledby="countdown-title">
+  <div class="section-shell countdown-inner" data-reveal>
+    <h2 class="script-heading" id="countdown-title">До зустрічі залишилося</h2>
+    <p class="countdown-date"><time datetime={event.toISO()}>{event.toFormat('dd.MM.yyyy')} · {event.toFormat('HH:mm')}</time> за Києвом</p>
+    <dl class="countdown-grid" data-countdown={event.toJSDate().getTime()} role="timer">
+      {units.map(unit => <div>
+        <dt data-unit-label={unit.key}>{unit.label}</dt>
+        <dd data-unit={unit.key}>–</dd>
+      </div>)}
+    </dl>
+    <p class="countdown-ended" data-countdown-ended hidden>Сьогодні наш день!</p>
+  </div>
+  <script>
+    import '../scripts/countdown.js';
+  </script>
+</section>

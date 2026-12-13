@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+const { hero, names, event, dateLabel } = Astro.props;
+---
+<section class="hero" aria-labelledby="hero-title">
+  <Picture
+    src={hero.image}
+    formats={['avif']} fallbackFormat="webp"
+    widths={[480, 768, 1200, 1672]}
+    sizes="100vw"
+    alt={hero.alt}
+    loading="eager"
+    fetchpriority="high"
+    class="hero-photo"
+  />
+  <div class="hero-inner">
+    <div class="medallion">
+      <div class="medallion-paper" aria-hidden="true"></div>
+      <div class="medallion-content">
+        <p class="hero-kicker">Запрошення на весілля</p>
+        <img class="hero-flourish" src="/decor/botanical.png" alt="" width="160" height="92" />
+        <h1 id="hero-title" aria-label={names.join(' та ')}>
+          <span>{names[0]}</span>
+          <span class="name-join">та</span>
+          <span>{names[1]}</span>
+        </h1>
+        <div class="hero-date">
+          <time datetime={event.toISO()}>{dateLabel}</time>
+        </div>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#invitation">Гортайте вниз <span aria-hidden="true"></span></a>
+  <p class="hero-caption">{hero.caption}</p>
+</section>

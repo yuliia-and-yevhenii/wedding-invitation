@@ -1,0 +1,48 @@
+---
+import { wedding } from '../config/wedding.js';
+import '../styles/global.css';
+
+const { dateLabel } = Astro.props;
+const title = `${wedding.names.join(' та ')} · ${dateLabel}`;
+const social = wedding.social;
+const names = wedding.names.join(' та ');
+const description = `Запрошення на весілля · ${names} · ${dateLabel}.`;
+const [first, second] = wedding.names.map(name => name[0]);
+---
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!wedding.indexing && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#f8f5ec" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="uk_UA" />
+    {social.siteUrl && <meta property="og:url" content={social.siteUrl} />}
+    {social.imageUrl && <meta property="og:image" content={social.imageUrl} />}
+    <link rel="icon" type="image/png" href="/decor/favicon.png" />
+    <link rel="preload" href="/fonts/great-vibes.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#invitation">До запрошення</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label={`${names}. На початок`}>
+        <span aria-hidden="true">{first} <i>&amp;</i> {second}</span>
+      </a>
+      <nav aria-label="Навігація запрошення">
+        <a class="nav-section" href="#venue">Локація</a>
+        <a class="nav-section" href="#dress-code">Дрес-код</a>
+        <a class="button button-small" href="#rsvp">Підтвердити присутність</a>
+      </nav>
+    </header>
+    <main id="content"><slot /></main>
+    <script>
+      import '../scripts/motion.js';
+    </script>
+  </body>
+</html>

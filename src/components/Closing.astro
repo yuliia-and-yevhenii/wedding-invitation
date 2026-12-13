@@ -1,0 +1,22 @@
+---
+import { Picture } from 'astro:assets';
+const { closing, names } = Astro.props;
+---
+<footer class="closing section-shell" aria-labelledby="closing-title">
+  <figure class="closing-photo framed-photo" data-reveal>
+    <Picture src={closing.image} alt={closing.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 54vw, 90vw" />
+    {closing.caption && <figcaption>{closing.caption}</figcaption>}
+  </figure>
+  <div class="closing-copy" data-reveal>
+    <img src="/decor/botanical.png" alt="" width="142" height="82" loading="lazy" />
+    <p class="eyebrow">З любов’ю</p>
+    <h2 class="script-heading" id="closing-title">{names.join(' та ')}</h2>
+    <div class="contacts">
+      <h3>Контакти</h3>
+      {closing.contacts.length
+        ? <ul>{closing.contacts.map(contact => <li>{contact.name} <a href={`tel:${contact.number}`}>{contact.label ?? contact.number}</a></li>)}</ul>
+        : <p class="small-note">Додамо згодом.</p>}
+    </div>
+    <a class="button button-small" href="#top">На початок</a>
+  </div>
+</footer>

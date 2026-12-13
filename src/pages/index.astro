@@ -1,0 +1,30 @@
+---
+import InvitationLayout from '../layouts/InvitationLayout.astro';
+import Hero from '../components/Hero.astro';
+import Invitation from '../components/Invitation.astro';
+import WeddingDate from '../components/WeddingDate.astro';
+import Venue from '../components/Venue.astro';
+import DressCode from '../components/DressCode.astro';
+import GuestWishes from '../components/GuestWishes.astro';
+import WeddingChat from '../components/WeddingChat.astro';
+import RsvpForm from '../components/RsvpForm.astro';
+import Countdown from '../components/Countdown.astro';
+import Closing from '../components/Closing.astro';
+import { wedding } from '../config/wedding.js';
+import { weddingDate } from '../lib/wedding-date.mjs';
+
+const event = weddingDate(wedding);
+const dateLabel = event.toFormat('dd.MM.yyyy');
+---
+<InvitationLayout dateLabel={dateLabel}>
+  <Hero hero={wedding.hero} names={wedding.names} event={event} dateLabel={dateLabel} />
+  <Invitation invitation={wedding.invitation} callas={wedding.decor.callas} />
+  <WeddingDate event={event} />
+  <Venue venue={wedding.venue} />
+  <DressCode dressCode={wedding.dressCode} callas={wedding.decor.callas} />
+  <GuestWishes wishes={wedding.wishes} />
+  <WeddingChat chat={wedding.chat} />
+  <RsvpForm rsvp={wedding.rsvp} />
+  <Countdown event={event} />
+  <Closing closing={wedding.closing} names={wedding.names} />
+</InvitationLayout>
