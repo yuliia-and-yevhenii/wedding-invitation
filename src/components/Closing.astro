@@ -3,7 +3,8 @@ import { Picture } from 'astro:assets';
 const { closing, names } = Astro.props;
 ---
 <footer class="closing section-shell" aria-labelledby="closing-title">
-  <figure class="closing-photo framed-photo" data-reveal>
+  <figure class="closing-photo framed-photo" data-reveal
+    style={{ '--phone': closing.position.phone, '--desktop': closing.position.desktop }}>
     <Picture src={closing.image} alt={closing.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 54vw, 90vw" />
     {closing.caption && <figcaption>{closing.caption}</figcaption>}
   </figure>

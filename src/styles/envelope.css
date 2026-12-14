@@ -4,9 +4,9 @@
   --grain: url('/decor/grain.webp');
   --wing: url('/decor/wing.webp');
   --tip: url('/decor/tip.webp');
-  --accent: #846a43;
-  --envelope-width: min(48vw, 91svh, 810px);
-  --envelope-center: calc(7vw + var(--envelope-width) / 2);
+  --accent: #edce93;
+  --envelope-width: min(39vw, 91svh, 810px);
+  --envelope-center: 23.5%;
   --closed-offset: 0px;
   --closed-scale: 1;
   position: relative;
@@ -29,19 +29,22 @@
   inset: 0;
   z-index: -2;
 }
+.hero-scene > picture {
+  background: var(--photo-preview) left top / cover no-repeat;
+  filter: saturate(.73);
+}
 .hero-photo {
-  width: 100%;
+  width: 91%;
+  margin-left: 9%;
   height: 100%;
   object-fit: cover;
-  --photo-position: var(--hero-desktop);
-  object-position: var(--photo-position);
-  background: var(--photo-preview) var(--photo-position) / cover no-repeat;
+  object-position: var(--hero-desktop);
+  mask-image: linear-gradient(to right, transparent, #000 16%);
 }
 .hero-scene::before {
   content: "";
   z-index: -1;
-  background: linear-gradient(0deg, #0f190c99, transparent 32%),
-    linear-gradient(90deg, #13200c50, transparent 80%);
+  background: linear-gradient(to top, #101b0f9e, transparent 29%);
 }
 .env-group {
   position: relative;
@@ -61,9 +64,8 @@
   aspect-ratio: 1.63;
   border-radius: 3px;
   container-type: size;
-  color: #41462d;
-  background: radial-gradient(ellipse at 36% 25%,#97925f,#645f40 68%,#45402a);
-  box-shadow: 0 2px 5px #18190961, 0 17px 31px #11130875;
+  background: linear-gradient(135deg, #fffdf1, #ddd1b9);
+  box-shadow: 0 3px 9px #241a0e63, 0 20px 42px #1712045c;
 }
 .env-case::after {
   content: "";
@@ -81,6 +83,8 @@
   filter: drop-shadow(0 1px 1px #1f231788) drop-shadow(0 1cqh 2.4cqh #2425159c);
 }
 .env-folds {
+  /* Recolour the relief as a single layer so the folds still cast shadows. */
+  filter: grayscale(1) url(#ivory);
   position: absolute;
   top: 0;
   left: 100%;
@@ -131,17 +135,18 @@
 }
 @media (min-width: 768px) and (max-aspect-ratio: 5/4) {
   .hero { --envelope-center: 50%; --envelope-width: min(76vw, 790px); }
-  .hero-photo { --photo-position: var(--hero-tablet); }
+  .hero-photo { object-position: 62% 0; }
 }
 @media (max-width: 767px) {
   .hero {
     --header: 61px;
     --envelope-center: 50%;
-    --envelope-width: min(72vw, 36svh, 370px);
-    --closed-offset: -10svh;
+    --envelope-width: min(70vw, 34svh, 370px);
+    --closed-offset: 3.9svh;
   }
-  .hero-photo { --photo-position: var(--hero-phone); }
-  .env-hint { bottom: calc(var(--header) + clamp(18px, 4svh, 48px)); }
+  .hero-photo { width: 100%; margin-left: 0; mask: none; object-position: var(--hero-phone); }
+  .hero-scene::before { background: linear-gradient(to top, #0f1c0eb8, transparent 26%); }
+  .env-hint { bottom: calc(var(--header) + 3.8svh); }
   .env-case { aspect-ratio: .61; }
   .env-sheet { inset: 2% 3.3%; }
   .env-folds { inset: 0; width: auto; height: auto; transform: none; }
@@ -158,7 +163,10 @@
 .env-invitation {
   width:100%; height:100%; position:relative; isolation:isolate; display:flex;
   flex-flow:column; align-items:center; justify-content:center; text-align:center;
-  color:#41462d; background:linear-gradient(115deg,#fffcf4,#f5eedf 63%,#f9f4e9);
+  color:#efe5c9; background:linear-gradient(145deg,#304638,#172b21);
+}
+.env-invitation::after {
+  content:""; pointer-events:none; position:absolute; inset:2.6cqw; border:1px solid #dac59c9c;
 }
 .env-invitation::before,
 .env-wing::before,.env-tip::before {
@@ -166,13 +174,13 @@
   background:var(--grain) repeat; background-size:111px 127px; mix-blend-mode:overlay;opacity:.26;
 }
 .env-invitation::before {opacity:.09;mix-blend-mode:multiply}
-.env-callas {display:block;width:28cqw;height:auto; margin:0 0 3.75cqh;mix-blend-mode:multiply}
+.env-callas {display:block;width:28cqw;height:auto; margin:0 0 3.75cqh;mix-blend-mode:screen;filter:invert(1) grayscale(1) sepia(1) brightness(1.8)}
 .env-caption {
-  margin:0; font:650 max(12px,4.4cqw)/1.4 var(--serif);
+  color:var(--accent); margin:0; font:650 max(12px,4.4cqw)/1.4 var(--serif);
   text-transform:uppercase; letter-spacing:.11em;
 }
 .env-names {
-  margin:4.4cqh 0 0; color:#41462d; font:400 min(19.6cqw,11.4cqh)/1.05 var(--script);
+  margin:4.4cqh 0 0; color:#fffbef; font:400 min(19.6cqw,11.4cqh)/1.05 var(--script);
   display:flex; flex-direction:column; align-items:center; gap:.8cqh; letter-spacing:normal;
 }
 .env-names small {
@@ -185,8 +193,8 @@
 .env-names small::after {transform:rotate(180deg)}
 .env-ornament {
   height:min(2.1cqw,1.4cqh);aspect-ratio:1;margin:3.6cqh 0;
-  transform:rotate(45deg);border:1px solid #a18a60;
-  box-shadow:inset 0 0 0 1.6px #faf5eb; background:#b5a077;
+  transform:rotate(45deg);border:1px solid #e4c487;
+  box-shadow:inset 0 0 0 1.4px #263e2a; background:#e4c487;
 }
 .env-invitation time {font:600 max(16px, min(8cqw,4.85cqh))/1.12 var(--serif); letter-spacing:.02em; font-variant-numeric:lining-nums}
 .env-invitation time span {display:block;font-size:max(16px,.92em);margin-top:1.3cqh}
@@ -212,6 +220,7 @@
 .env-left {left:-.19%}
 .env-right {right:-.19%; transform-origin:right center;--mirror:scaleX(-1) translateX(100%)}
 @media (min-width: 768px) {
+  .env-invitation::after { inset: 2.4cqh; }
   .env-callas { width: 14cqw; margin-bottom: 3.3cqh; }
   .env-caption { font-size: max(11px,2.3cqw); }
   .env-names { flex-direction: row; font-size: 12.6cqw; margin-top: 6.2cqh; gap: 3cqw; }

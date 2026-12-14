@@ -11,7 +11,7 @@ const { chat } = Astro.props;
       <p>{chat.text}</p>
       {chat.url
         ? <a class="button" href={chat.url} target="_blank" rel="noopener noreferrer">Долучитися до чату</a>
-        : <><button class="button" type="button" disabled>Долучитися до чату</button><p class="small-note">Посилання додамо згодом.</p></>}
+        : <p class="small-note">Посилання на чат з’явиться ближче до весілля.</p>}
     </div>
   </div>
 </section>

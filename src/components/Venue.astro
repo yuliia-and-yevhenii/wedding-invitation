@@ -1,26 +1,32 @@
 ---
 import { Picture } from 'astro:assets';
+import { venueLinks } from '../lib/venue.mjs';
 const { venue } = Astro.props;
-const places = [
-  { title: 'Церемонія', details: venue.ceremony },
-  { title: 'Банкет', details: venue.banquet },
-];
+const { places, sharedMap } = venueLinks(venue);
 ---
 <section class="section-shell venue" id="venue" aria-labelledby="venue-title">
-  <figure class="venue-photo framed-photo" data-reveal>
+  <figure class="venue-photo framed-photo" data-reveal
+    style={{ '--phone': venue.position.phone, '--desktop': venue.position.desktop }}>
     <Picture src={venue.image} alt={venue.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 55vw, 90vw" />
     {venue.caption && <figcaption>{venue.caption}</figcaption>}
   </figure>
   <div class="venue-copy" data-reveal>
     <h2 class="script-heading" id="venue-title">Локація</h2>
-    <p class="venue-name">{venue.name ?? 'Місце святкування уточнюємо'}</p>
+    {venue.name && <p class="venue-name">{venue.name}</p>}
     {venue.address && <p>{venue.address}</p>}
-    <dl class="venue-details">
-      {places.map(place => <div><dt>{place.title}</dt><dd>{place.details ?? 'Деталі додамо згодом'}</dd></div>)}
-    </dl>
+    {places.length > 0 && <dl class="venue-details">
+      {places.map(place => <div>
+        <dt>{place.title}</dt>
+        <dd>
+          {place.details}
+          {place.mapUrl && <a href={place.mapUrl} target="_blank" rel="noopener noreferrer"
+            aria-label={place.title + ' — відкрити карту'}>Відкрити карту</a>}
+        </dd>
+      </div>)}
+    </dl>}
     {venue.transport && <p>{venue.transport}</p>}
-    {venue.mapUrl
-      ? <a class="button" href={venue.mapUrl} target="_blank" rel="noopener noreferrer">Відкрити карту</a>
-      : <button class="button" type="button" disabled>Відкрити карту</button>}
+    {sharedMap && <a class="button" href={sharedMap} target="_blank" rel="noopener noreferrer">Відкрити карту</a>}
+    {!venue.address && !places.length && !sharedMap &&
+      <p class="venue-pending">Тут з’являться адреса й маршрут до місця святкування.</p>}
   </div>
 </section>

@@ -11,11 +11,11 @@ const { dressCode, callas } = Astro.props;
     </div>
     <div class="dress-copy" data-reveal>
       <p>{dressCode.text}</p>
-      {dressCode.isExample && <p class="eyebrow">Демонстраційна палітра</p>}
+      {dressCode.isExample && <p class="eyebrow">Попередня палітра</p>}
       <ul class="swatches" aria-label="Кольори дрес-коду">
         {dressCode.colors.map(color => (
           <li style={`--swatch: ${color.hex}`}>
-            <span class="swatch" aria-hidden="true"></span>
+            <span class="swatch" aria-hidden="true"><span></span></span>
             <span>{color.name}</span>
           </li>
         ))}

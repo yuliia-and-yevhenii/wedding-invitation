@@ -1,5 +1,10 @@
 ---
+import { DateTime } from 'luxon';
 const { rsvp } = Astro.props;
+const deadline = rsvp.deadline && DateTime.fromISO(rsvp.deadline, { zone: 'Europe/Kyiv', locale: 'uk' });
+if (deadline && (!deadline.isValid || deadline.toISODate() !== rsvp.deadline)) {
+  throw new Error('Вкажіть кінцеву дату відповіді у форматі РРРР-ММ-ДД.');
+}
 const endpoint = import.meta.env.RSVP_PREVIEW === 'true' ? null : (import.meta.env.PUBLIC_RSVP_URL || rsvp.endpoint);
 if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) {
   throw new Error('Вкажіть URL вебзастосунку Apps Script із закінченням /exec.');
@@ -9,10 +14,10 @@ if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exe
   <div class="rsvp-copy" data-reveal>
     <h2 class="script-heading" id="rsvp-title">Чи будете з нами?</h2>
     <p>Будь ласка, підтвердьте, чи зможете розділити з нами цей день.</p>
-    {rsvp.deadline && <p class="rsvp-deadline">Чекаємо на вашу відповідь до <time datetime={rsvp.deadline}>{rsvp.deadline}</time>.</p>}
+    {deadline && <p class="rsvp-deadline">Чекаємо на вашу відповідь до <time datetime={rsvp.deadline}>{deadline.toFormat('d MMMM yyyy')}</time>.</p>}
     <p class="draft-note" id="rsvp-note">{endpoint
       ? 'Будь ласка, заповніть окрему анкету для кожного гостя. Відповіді побачать Юлія та Євгеній.'
-      : 'Анкета для перегляду. Збір відповідей ще не підключено.'}</p>
+      : 'У цій версії можна перевірити анкету. Відповіді не зберігаються.'}</p>
   </div>
   <form class="rsvp-form" method="post" data-rsvp data-endpoint={endpoint || undefined} aria-describedby="rsvp-note" novalidate data-reveal>
     <input class="rsvp-extra" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />

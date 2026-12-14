@@ -1,5 +1,7 @@
 ---
+import WishIllustration from './WishIllustration.astro';
 const { wishes } = Astro.props;
+const ready = wishes.filter(wish => wish.text);
 ---
 <section class="wishes section-shell" aria-labelledby="wishes-title">
   <div class="wishes-heading" data-reveal>
@@ -7,10 +9,11 @@ const { wishes } = Astro.props;
     <h2 class="script-heading" id="wishes-title">Побажання</h2>
   </div>
   <ul class="wishes-list" data-reveal>
-    {wishes.map(wish => <li>
-      <img src={`${import.meta.env.BASE_URL}decor/${wish.illustration}.png`} alt="" width="94" height="72" loading="lazy" />
+    {(ready.length ? ready : wishes).map(wish => <li>
+      <WishIllustration name={wish.illustration} />
       <h3>{wish.title}</h3>
-      <p>{wish.text ?? 'Побажання додамо згодом.'}</p>
+      {wish.text && <p>{wish.text}</p>}
     </li>)}
   </ul>
+  {!ready.length && <p class="wishes-pending small-note">Поділимося побажаннями трохи згодом.</p>}
 </section>

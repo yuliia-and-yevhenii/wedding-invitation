@@ -1,12 +1,13 @@
 ---
-import { Picture, getImage } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import '../styles/envelope.css';
 
 const { hero, names, event } = Astro.props;
-// Size the panorama for the full height of a portrait screen.
-const ratio = hero.image.width / hero.image.height;
-const sizes = `(max-aspect-ratio: ${hero.image.width}/${hero.image.height}) ${Math.ceil(ratio * 100)}svh, 100vw`;
-const preview = await getImage({ src: hero.image, width: 64, format: 'webp', quality: 45 });
+// Separate compositions keep the flowers clear of the invitation in each orientation.
+const [phone, preview] = await Promise.all([
+  getImage({ src: hero.phone, widths: [480, 780, hero.phone.width], format: 'webp', quality: 85 }),
+  getImage({ src: hero.image, width: 80, format: 'webp', quality: 65 }),
+]);
 const date = event.setLocale('uk').toFormat('d MMMM yyyy');
 const hour = event.toFormat('HH:mm');
 
@@ -22,12 +23,25 @@ const edge = [[0,0,100,0],[100,0,0,100],[100,100,-100,0],[0,100,0,-100]]
   <div class="hero-scene" style={{
     '--photo-preview': `url(${preview.src})`,
     '--hero-phone': hero.position.phone,
-    '--hero-tablet': hero.position.tablet,
     '--hero-desktop': hero.position.desktop,
   }}>
-    <Picture src={hero.image} formats={['avif']} fallbackFormat="webp"
-      widths={[640, 960, 1280, hero.image.width]} sizes={sizes}
-      alt={hero.alt} loading="eager" fetchpriority="high" class="hero-photo" />
+    <picture>
+      <source media="(max-width: 767px)" srcset={phone.srcSet.attribute} sizes="100vw" />
+      <Image src={hero.image} format="webp" quality={85}
+        widths={[960, 1280, hero.image.width]} sizes="100vw"
+        alt={hero.alt} loading="eager" fetchpriority="high" class="hero-photo" />
+    </picture>
+    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+      <defs>
+        <filter id="ivory" color-interpolation-filters="sRGB">
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues=".31 .45 .61 .75 .858 .954 .997 1 1 1 1" />
+            <feFuncG type="table" tableValues=".275 .40 .563 .707 .827 .927 .984 .996 1 1 1" />
+            <feFuncB type="table" tableValues=".212 .333 .478 .612 .745 .857 .933 .97 .99 1 1" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
     <div class="env-group">
       <div class="env-case">
         <div class="env-sheet">
