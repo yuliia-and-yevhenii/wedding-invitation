@@ -1,6 +1,5 @@
 import { drinks } from '../lib/drinks.mjs';
 import pavilion from '../assets/pavilion.png';
-import venuePhoto from '../assets/venue.webp';
 import couple from '../assets/couple.webp';
 import callas from '../assets/callas.webp';
 
@@ -16,9 +15,9 @@ export const wedding = {
   },
   invitation: 'Хочемо обійняти вас у день нашого весілля. Будемо щасливі святкувати разом!',
   venue: {
-    image: venuePhoto,
-    alt: 'Кам’яна арка з видом на сад і доріжку поміж живоплотами',
-    caption: 'Ілюстративне фото локації',
+    image: pavilion,
+    alt: 'Освітлений весільний павільйон серед сосен',
+    caption: null,
     name: null,
     address: null,
     ceremony: null,

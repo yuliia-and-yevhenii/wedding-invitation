@@ -256,6 +256,7 @@ section[id] { scroll-margin-top: 24px; }
   background: var(--white);
 }
 .framed-photo img { width: 100%; aspect-ratio: 1.37; object-fit: cover; }
+.venue-photo img { object-position: 92% center; }
 .framed-photo figcaption {
   padding: 7px 3px 0;
   text-align: center;

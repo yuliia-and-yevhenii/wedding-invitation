@@ -1,5 +1,6 @@
 .hero {
   --header: 75px;
+  --opening: 62svh;
   --grain: url('/decor/grain.webp');
   --wing: url('/decor/wing.webp');
   --tip: url('/decor/tip.webp');
@@ -91,9 +92,10 @@
   pointer-events: none;
   display: none;
 }
-.hero.can-fold { height: 204svh; }
+/* After the link target, just 8px remain before the scene scrolls away. */
+.hero.can-fold { height: calc(100svh + var(--opening) + 8px); }
 .can-fold .env-folds { display: block; }
-#open-letter { position: absolute; top: 86svh; }
+#open-letter { position: absolute; top: var(--opening); }
 .env-hint {
   display: none;
   position: absolute;

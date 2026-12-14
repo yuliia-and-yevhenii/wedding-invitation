@@ -14,10 +14,10 @@ function smooth(progress, from, to) {
 // A single reversible timeline. The outside flaps lift first, followed
 // by the two short flaps. Keep the printed text attached to the paper.
 const folds = [
-  ['.env-left',   'Y', -1, 0,    .54, 1.02,  .13],
-  ['.env-right',  'Y',  1, .045, .58,  .95, -.12],
-  ['.env-top',    'X',  1, .10,  .64,  .98,  .15],
-  ['.env-bottom', 'X', -1, .16,  .70,  .93, -.14],
+  ['.env-left',   'Y', -1, 0,    .76, 1.02,  .13],
+  ['.env-right',  'Y',  1, .06,  .82,  .95, -.12],
+  ['.env-top',    'X',  1, .14,  .91,  .98,  .15],
+  ['.env-bottom', 'X', -1, .22,  .99,  .93, -.14],
 ].map(([selector, axis, direction, start, end, light, change]) => {
   const panel = hero.querySelector(selector);
   return progress => {
@@ -41,10 +41,10 @@ function draw() {
   last = progress;
 
   folds.forEach(fold => fold(progress));
-  hint.style.opacity = 1 - smooth(progress, 0, .17);
-  hint.style.visibility = progress >= .17 ? 'hidden' : 'visible';
-  envelope.style.setProperty('--opened', smooth(progress, .06, .79));
-  const lift = smooth(progress, .19, .76);
+  hint.style.opacity = 1 - smooth(progress, 0, .23);
+  hint.style.visibility = progress >= .23 ? 'hidden' : 'visible';
+  envelope.style.setProperty('--opened', smooth(progress, .08, 1));
+  const lift = smooth(progress, .25, 1);
   letter.style.transform = `translateY(${(1 - lift) * 8}%) scale(${.956 + .044 * lift})`;
 }
 
