@@ -4,6 +4,12 @@ import { join } from 'node:path';
 
 const base = process.env.PAGES_BASE || '/';
 const html = readFileSync('dist/index.html', 'utf8');
+const times = [...html.matchAll(/<time datetime="([^"]+T[^"]+)"/g)].map(match => match[1]);
+assert.ok(times.length >= 3 && times.every(time => time === times[0]), 'Час на листівці, в календарі й таймері має збігатися');
+assert.ok(html.includes('href="#open-letter"') && html.includes('id="open-letter"'), 'Перевірте посилання на листівку');
+if (process.env.RSVP_PREVIEW === 'true') {
+  assert.ok(!html.includes('data-endpoint='), 'У режимі перегляду анкета не має надсилати дані');
+}
 const links = new Set();
 for (const [,url] of html.matchAll(/(?:src|href)="(\/[^"]+)"/g)) links.add(url);
 for (const [,set] of html.matchAll(/srcset="([^"]+)"/g)) {

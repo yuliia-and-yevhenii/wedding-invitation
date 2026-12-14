@@ -134,6 +134,16 @@ section[id] { scroll-margin-top: 24px; }
 }
 .wordmark i { color: var(--caramel); font-style: normal; font-size: .69em; margin-inline: 2px; }
 .site-header nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 42px); }
+.nav-reply {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-decoration: underline 1px var(--gold);
+  text-underline-offset: 6px;
+}
+.nav-reply:hover { text-decoration-color: currentColor; }
 .nav-section {
   display: inline-flex;
   align-items: center;
@@ -150,21 +160,21 @@ section[id] { scroll-margin-top: 24px; }
   display: grid;
   grid-template-columns: 7fr 5fr;
   align-items: center;
-  min-height: 420px;
-  padding-block: var(--section) calc(var(--section) * .86);
+  min-height: clamp(370px, 31vw, 480px);
+  padding-block: clamp(62px, 6.25vw, 106px);
 }
 
-.story-copy { max-width: 680px; padding: 0 4% 0 7%; }
-.story-copy .eyebrow { color: var(--caramel); margin-bottom: 16px; }
-.story-copy .script-heading { margin-bottom: 17px; }
-.story-copy > p:last-child { max-width: 510px; font-size: clamp(1.32rem, 1.9vw, 1.65rem); }
+.story-copy { max-width: 680px; padding: 0 4% 0 min(4vw, 49px); }
+.story-copy .eyebrow { color: var(--caramel); margin-bottom: 16px; letter-spacing: .12em; }
+.story-copy .script-heading { margin-bottom: 17px; font-size: clamp(3.25rem, 5.4vw, 5rem); }
+.story-copy > p:last-child { text-wrap: balance; max-width: 510px; font-size: clamp(1.32rem, 1.9vw, 1.65rem); }
 
 .story-callas {
-  width: min(100%, 390px);
+  width: min(94%, 350px);
   max-height: 420px;
   object-fit: contain;
-  justify-self: end;
-  margin-block: -155px -95px;
+  justify-self: center;
+  margin-block: -74px;
   transform: rotate(13deg);
   z-index: -1;
 }
@@ -172,10 +182,10 @@ section[id] { scroll-margin-top: 24px; }
 .calendar { background: #efeadc url("/decor/paper.png"); }
 .calendar-inner {
   display: grid;
-  grid-template-columns: minmax(210px, 1fr) 1.65fr;
+  grid-template-columns: minmax(266px, 1fr) 1.65fr;
   align-items: center;
-  gap: clamp(28px, 7vw, 120px);
-  padding: clamp(44px, 6vw, 78px) clamp(12px, 4vw, 49px);
+  gap: clamp(24px, 5vw, 100px);
+  padding: clamp(42px, 4vw, 64px) clamp(12px, 4vw, 49px);
 }
 .calendar-title .script-heading { text-transform: capitalize; padding-inline-start: .08em; }
 .calendar-title time {
@@ -185,7 +195,15 @@ section[id] { scroll-margin-top: 24px; }
   font-size: 1.06rem;
   text-transform: uppercase;
   font-weight: 700;
-  letter-spacing: .12em;
+  letter-spacing: .08em;
+  line-height: 1.6;
+  font-variant-numeric: lining-nums;
+}
+.calendar-title time span {
+  display: block;
+  font-size: 1.1em;
+  letter-spacing: .05em;
+  color: var(--olive-dark);
 }
 .date-strip {
   list-style: none;
@@ -198,7 +216,7 @@ section[id] { scroll-margin-top: 24px; }
 .date-day {
   position: relative;
   display: grid;
-  min-height: 64px;
+  min-height: clamp(80px, 8vw, 112px);
   align-items: center;
   justify-items: center;
   font-size: clamp(2.1rem, 3.25vw, 3.3rem);
@@ -207,14 +225,19 @@ section[id] { scroll-margin-top: 24px; }
   line-height: 1;
 }
 .date-day time { padding-bottom: .13em; }
+.date-day:not(.is-wedding) {
+  color: #60634e;
+  font-weight: 500;
+  font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+}
 .is-wedding { color: var(--white); isolation: isolate; }
 .is-wedding::before {
   content: "";
   position: absolute;
   z-index: -1;
-  width: clamp(62px, 8vw, 99px);
+  width: clamp(62px, 6.8vw, 98px);
   aspect-ratio: 1;
-  transform: rotate(-7deg);
+  transform: rotate(-4deg);
   background: var(--olive-dark);
   -webkit-mask: center / contain no-repeat url("/decor/heart.png");
   mask: center / contain no-repeat url("/decor/heart.png");
@@ -452,6 +475,8 @@ section[id] { scroll-margin-top: 24px; }
 
 @media (max-width: 1023px) {
   .story-copy { padding-left: 1%; }
+  .calendar-inner { padding-inline: 1%; }
+  .story-callas { width: 84%; justify-self: end; }
   .dress-inner, .venue, .rsvp { gap: 38px; }
   .dress-frame { min-height: 220px; }
   .rsvp { grid-template-columns: 4fr 6fr; }
@@ -464,7 +489,6 @@ section[id] { scroll-margin-top: 24px; }
   }
 
   .site-header { min-height: 61px; padding: 7px 22px; }
-  .site-header nav .button { min-height: 44px; }
   .nav-section { display: none; }
 
 
@@ -473,26 +497,27 @@ section[id] { scroll-margin-top: 24px; }
     flex-direction: column;
     justify-content: center;
     min-height: 0;
-    padding: 93px 0 60px;
+    padding: 97px 0 50px;
     text-align: center;
   }
   .story-copy { padding: 0; }
-  .story-copy .eyebrow { margin-bottom: 11px; }
-  .story-copy .script-heading { margin-bottom: 13px; }
+  .story-copy .eyebrow { margin-bottom: 14px; }
+  .story-copy .script-heading { margin-bottom: 13px; font-size: min(12.6vw, 3.8rem); }
   .story-copy > p:last-child { max-width: 380px; }
   .story-callas {
     position: absolute;
-    width: 145px;
-    right: -20px;
-    top: -53px;
+    width: 126px;
+    right: -22px;
+    top: -43px;
     margin: 0;
-    transform: rotate(13deg);
+    transform: rotate(21deg);
   }
 
-  .calendar-inner { grid-template-columns: 1fr; gap: 25px; padding: 48px 0 50px; text-align: center; }
-  .calendar-title time { margin-top: 6px; font-size: .96rem; }
+  .calendar-inner { grid-template-columns: 1fr; gap: 18px; padding: 34px 0 41px; text-align: center; }
+  .calendar-title .script-heading { font-size: 3rem; }
+  .calendar-title time { margin-top: 3px; font-size: 1rem; }
   .date-strip { margin-inline: auto; width: min(100%, 430px); }
-  .date-day { min-height: 55px; }
+  .is-wedding::before { width: min(17vw, 70px); }
 
   .venue { grid-template-columns: 1fr; gap: 20px; padding-block: var(--section); }
   .venue-copy { grid-row: 1; display: contents; }
@@ -539,7 +564,6 @@ section[id] { scroll-margin-top: 24px; }
 
 @media (max-width: 359px) {
   .site-header { padding-inline: 13px; }
-  .site-header .button { padding-inline: 10px; font-size: .99rem; }
   .swatches li { font-size: .9rem; }
 }
 

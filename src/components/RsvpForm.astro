@@ -1,6 +1,6 @@
 ---
 const { rsvp } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_RSVP_URL || rsvp.endpoint;
+const endpoint = import.meta.env.RSVP_PREVIEW === 'true' ? null : (import.meta.env.PUBLIC_RSVP_URL || rsvp.endpoint);
 if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(endpoint)) {
   throw new Error('Вкажіть URL вебзастосунку Apps Script із закінченням /exec.');
 }

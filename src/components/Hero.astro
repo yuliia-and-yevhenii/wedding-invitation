@@ -1,8 +1,12 @@
 ---
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import '../styles/envelope.css';
 
 const { hero, names, event } = Astro.props;
+// Size the panorama for the full height of a portrait screen.
+const ratio = hero.image.width / hero.image.height;
+const sizes = `(max-aspect-ratio: ${hero.image.width}/${hero.image.height}) ${Math.ceil(ratio * 100)}svh, 100vw`;
+const preview = await getImage({ src: hero.image, width: 64, format: 'webp', quality: 45 });
 const date = event.setLocale('uk').toFormat('d MMMM yyyy');
 const hour = event.toFormat('HH:mm');
 
@@ -15,9 +19,14 @@ const edge = [[0,0,100,0],[100,0,0,100],[100,100,-100,0],[0,100,0,-100]]
   })).join(',');
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-scene">
+  <div class="hero-scene" style={{
+    '--photo-preview': `url(${preview.src})`,
+    '--hero-phone': hero.position.phone,
+    '--hero-tablet': hero.position.tablet,
+    '--hero-desktop': hero.position.desktop,
+  }}>
     <Picture src={hero.image} formats={['avif']} fallbackFormat="webp"
-      widths={[640, 960, 1280, hero.image.width]} sizes="100vw"
+      widths={[640, 960, 1280, hero.image.width]} sizes={sizes}
       alt={hero.alt} loading="eager" fetchpriority="high" class="hero-photo" />
     <div class="env-group">
       <div class="env-case">
@@ -39,8 +48,8 @@ const edge = [[0,0,100,0],[100,0,0,100],[100,100,-100,0],[0,100,0,-100]]
           <div class="env-wing env-left"></div>
         </div>
       </div>
-      <a href="#open-letter" class="env-hint">Гортайте вниз<span aria-hidden="true"></span></a>
     </div>
+    <a href="#open-letter" class="env-hint">Гортайте вниз<span aria-hidden="true"></span></a>
   </div>
   <div id="open-letter" aria-hidden="true"></div>
 </section>
