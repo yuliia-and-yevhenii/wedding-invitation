@@ -1,0 +1,115 @@
+.venue {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  align-items: center;
+  column-gap: clamp(34px, 6.2vw, 98px);
+  row-gap: 16px;
+  padding-block: clamp(72px, 7.6vw, 110px);
+}
+.venue > h2 { grid-column: 2; grid-row: 2; align-self: end; }
+.venue-album {
+  grid-area: 1 / 1 / 5 / 2;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  aspect-ratio: 1.17;
+}
+.venue-print {
+  display: block;
+  position: absolute;
+  padding: clamp(6px, .75vw, 11px);
+  background: var(--white);
+  box-shadow: 0 1px 3px #3b2d192b, 0 9px 23px #3b2d191c;
+  cursor: zoom-in;
+  transition: translate .28s, box-shadow .28s;
+}
+.venue-print:first-child { width: 86%; top: 1%; right: 2%; transform: rotate(1.6deg); }
+.venue-print:nth-child(2) { width: 32%; bottom: 6%; left: 2%; transform: rotate(-6deg); }
+.venue-print:nth-child(3) { width: 45%; bottom: 1%; left: 35%; transform: rotate(3.5deg); }
+.venue-print img { width: 100%; aspect-ratio: 1.48; object-fit: cover; }
+.venue-print:first-child img { object-position: var(--desktop, center); }
+.venue-print:nth-child(2) img { aspect-ratio: .74; }
+.venue-print:only-child { width: 96%; top: 50%; transform: translateY(-50%); }
+.venue-print:focus-visible { z-index: 1; }
+@media (hover: hover) {
+  .venue-print:hover { translate: 0 -5px; box-shadow: 0 1px 3px #3b2d192b, 0 12px 32px #3b2d1936; }
+}
+.venue-copy { grid-area: 3 / 2; min-width: 0; overflow-wrap: anywhere; }
+.venue-name { font-size: clamp(1.9rem, 2.85vw, 2.7rem); font-weight: 600; line-height: 1.16; }
+.venue-address { margin-top: 9px; font-size: clamp(1.26rem, 1.7vw, 1.5rem); line-height: 1.25; text-wrap: balance; }
+.venue-transport {
+  max-width: 367px;
+  margin-top: 21px;
+  color: var(--secondary);
+  font-size: 1.22rem;
+  text-wrap: balance;
+  line-height: 1.3;
+}
+.venue-actions { display: flex; gap: 4px 23px; flex-wrap: wrap; align-items: center; margin-top: 26px; }
+.venue-actions .button { gap: 9px; min-height: 51px; padding-inline: 20px; }
+.venue-website, .venue-details a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--olive-dark);
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+  font-size: 1.09rem;
+  font-weight: 700;
+}
+.venue-details { margin-top: 14px; }
+.venue-details > div { display: grid; grid-template-columns: 6.3rem 1fr; gap: 9px; padding-block: 10px; border-bottom: 1px solid #d4ccbb; }
+.venue-details dt { font-weight: 700; font-size: 1.1rem; }
+.venue-details dd { color: var(--secondary); font-size: 1.1rem; }
+.venue-details a { display: flex; width: fit-content; }
+
+html:has(.venue-viewer[open]) { overflow: hidden; }
+.venue-viewer {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  padding: 10px clamp(12px, 3vw, 48px) max(10px, env(safe-area-inset-bottom));
+  border: 0;
+  color: var(--paper);
+  background: transparent;
+}
+.venue-viewer::backdrop { background: #16251c; }
+.venue-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+.viewer-stage { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.viewer-stage img { max-height: 100%; width: auto; object-fit: contain; }
+.viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: min(100%, 700px); margin: auto; }
+.viewer-controls p { font-size: 1.1rem; text-align: center; margin: auto; text-wrap: balance; }
+.venue-viewer button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  border-radius: 50%;
+  border: 1px solid #efe8d77a;
+}
+.venue-viewer button:hover { background: #ffffff1a; }
+.venue-viewer button:focus-visible { outline-color: var(--cream); }
+.viewer-close { justify-self: end; }
+@media (max-width: 767px) {
+  .venue {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    row-gap: 25px;
+    padding-block: 55px;
+  }
+  .venue > h2, .venue-album, .venue-copy { grid-area: auto; }
+  .venue > h2, .venue-copy { text-align: center; }
+  .venue-print:first-child img { object-position: var(--phone, center); }
+  .venue-address, .venue-transport { margin-inline: auto; max-width: 320px; }
+  .venue-transport { font-size: 1.12rem; margin-top: 13px; text-wrap: balance; }
+  .venue-details { text-align: left; }
+  .venue-actions { flex-direction: column; margin-top: 20px; }
+}

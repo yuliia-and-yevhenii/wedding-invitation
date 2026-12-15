@@ -45,3 +45,14 @@ for (const [, type, value] of html.matchAll(/\s(href|aria-labelledby|aria-descri
 for (const [, url] of html.matchAll(/property="og:(?:url|image)" content="([^"]+)"/g)) {
   assert.equal(new URL(url).protocol, 'https:', 'Для прев’ю потрібна абсолютна HTTPS-адреса');
 }
+
+const calendar = readFileSync('dist/wedding.ics', 'utf8').replaceAll('\r\n ', '');
+const eventUtc = new Date(target).toISOString().replace(/[-:]/g, '').replace('.000Z', 'Z');
+assert.ok(calendar.includes('DTSTART:' + eventUtc + '\r\n'), 'Дата в календарі має збігатися з таймером');
+const preview = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+if (preview && process.env.PAGES_ORIGIN) {
+  const root = new URL(base, process.env.PAGES_ORIGIN);
+  if (preview.startsWith(root.href)) {
+    assert.ok(existsSync(join('dist', preview.slice(root.href.length))), 'Зображення для месенджерів відсутнє у збірці');
+  }
+}
