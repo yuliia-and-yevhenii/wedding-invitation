@@ -519,7 +519,7 @@ section[id] { scroll-margin-top: 24px; }
     flex-direction: column;
     justify-content: center;
     min-height: 0;
-    padding: 97px 0 50px;
+    padding: 116px 0 50px;
     text-align: center;
   }
   .story-copy { padding: 0; }
@@ -528,9 +528,9 @@ section[id] { scroll-margin-top: 24px; }
   .story-copy > p:last-child { max-width: 380px; }
   .story-callas {
     position: absolute;
-    width: 126px;
-    right: -22px;
-    top: -43px;
+    width: 99px;
+    right: -10px;
+    top: 5px;
     margin: 0;
     transform: rotate(21deg);
   }

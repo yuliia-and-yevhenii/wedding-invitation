@@ -1,13 +1,12 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import '../styles/envelope.css';
 
 const { hero, names, event } = Astro.props;
-// Separate compositions keep the flowers clear of the invitation in each orientation.
-const [phone, preview] = await Promise.all([
-  getImage({ src: hero.phone, widths: [480, 780, hero.phone.width], format: 'webp', quality: 85 }),
-  getImage({ src: hero.image, width: 80, format: 'webp', quality: 65 }),
-]);
+// The three layers reuse one image on phones and two on desktop.
+const [portrait, wide] = await Promise.all([hero.phone, hero.image].map(src =>
+  getImage({ src, format: 'webp', quality: 85 })
+));
 const date = event.setLocale('uk').toFormat('d MMMM yyyy');
 const hour = event.toFormat('HH:mm');
 
@@ -20,16 +19,17 @@ const edge = [[0,0,100,0],[100,0,0,100],[100,100,-100,0],[0,100,0,-100]]
   })).join(',');
 ---
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero-scene" style={{
-    '--photo-preview': `url(${preview.src})`,
-    '--hero-phone': hero.position.phone,
-    '--hero-desktop': hero.position.desktop,
-  }}>
-    <picture>
-      <source media="(max-width: 767px)" srcset={phone.srcSet.attribute} sizes="100vw" />
-      <Image src={hero.image} format="webp" quality={85}
-        widths={[960, 1280, hero.image.width]} sizes="100vw"
-        alt={hero.alt} loading="eager" fetchpriority="high" class="hero-photo" />
+  <div class="hero-scene">
+    <picture class="garden-backdrop" aria-hidden="true">
+      <source media="(max-width: 767px)" srcset={portrait.src} />
+      <img src={wide.src} alt="" loading="eager" />
+    </picture>
+    <div class="garden-corner garden-start" aria-hidden="true">
+      <img src={portrait.src} alt="" loading="eager" fetchpriority="high" />
+    </div>
+    <picture class="garden-corner garden-end">
+      <source media="(max-width: 767px)" srcset={portrait.src} />
+      <img class="hero-photo" src={wide.src} alt={hero.alt} loading="eager" fetchpriority="high" />
     </picture>
     <svg width="0" height="0" aria-hidden="true" style="position:absolute">
       <defs>

@@ -13,7 +13,6 @@ export const wedding = {
   hero: {
     image: gardenWide,
     phone: gardenPhone,
-    position: { phone: '50% 50%', desktop: '0% 0%' },
     alt: 'Білі кали в золотавому світлі саду',
   },
   invitation: 'Хочемо обійняти вас у день нашого весілля. Будемо щасливі святкувати разом!',

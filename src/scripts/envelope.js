@@ -1,6 +1,5 @@
 const hero = document.querySelector('.hero');
 const scene = hero.querySelector('.hero-scene');
-const envelope = hero.querySelector('.env-group');
 const letter = hero.querySelector('.env-sheet');
 const hint = hero.querySelector('.env-hint');
 const target = hero.querySelector('#open-letter');
@@ -43,7 +42,7 @@ function draw() {
   folds.forEach(fold => fold(progress));
   hint.style.opacity = 1 - smooth(progress, 0, .23);
   hint.style.visibility = progress >= .23 ? 'hidden' : 'visible';
-  envelope.style.setProperty('--opened', smooth(progress, .08, 1));
+  scene.style.setProperty('--opened', smooth(progress, .08, 1));
   const lift = smooth(progress, .25, 1);
   letter.style.transform = `translateY(${(1 - lift) * 8}%) scale(${.956 + .044 * lift})`;
 }
