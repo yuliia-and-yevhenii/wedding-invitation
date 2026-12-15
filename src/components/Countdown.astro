@@ -10,14 +10,14 @@ const units = [
 <section class="dark-section countdown" aria-labelledby="countdown-title">
   <div class="section-shell countdown-inner" data-reveal>
     <h2 class="script-heading" id="countdown-title">До зустрічі залишилося</h2>
-    <p class="countdown-date"><time datetime={event.toISO()}>{event.toFormat('dd.MM.yyyy')} · {event.toFormat('HH:mm')}</time> за Києвом</p>
-    <dl class="countdown-grid" data-countdown={event.toJSDate().getTime()} role="timer">
+    <p class="countdown-date"><time datetime={event.toISO()}>{event.setLocale('uk').toFormat('d MMMM yyyy')} · {event.toFormat('HH:mm')}</time> за Києвом</p>
+    <div class="countdown-grid" data-countdown={event.toMillis()}
+      data-day-end={event.plus({ days: 1 }).startOf('day').toMillis()} role="timer" aria-labelledby="countdown-title">
       {units.map(unit => <div>
-        <dt data-unit-label={unit.key}>{unit.label}</dt>
-        <dd data-unit={unit.key}>–</dd>
+        <span data-unit={unit.key}>–</span>
+        <span data-unit-label={unit.key}>{unit.label}</span>
       </div>)}
-    </dl>
-    <p class="countdown-ended" data-countdown-ended hidden>Сьогодні наш день!</p>
+    </div>
   </div>
   <script>
     import '../scripts/countdown.js';

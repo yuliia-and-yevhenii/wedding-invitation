@@ -1,7 +1,9 @@
 import { countdownParts } from '../lib/countdown.mjs';
 
 const timer = document.querySelector('[data-countdown]');
-const ended = document.querySelector('[data-countdown-ended]');
+const heading = document.querySelector('#countdown-title');
+const initialHeading = heading.textContent;
+const dayEnd = Number(timer.dataset.dayEnd);
 const target = Number(timer.dataset.countdown);
 const pluralRules = new Intl.PluralRules('uk');
 const words = {
@@ -13,7 +15,7 @@ const words = {
 const units = Array.from(timer.querySelectorAll('[data-unit]'), (number) => ({
   key: number.dataset.unit,
   number,
-  label: number.previousElementSibling,
+  label: number.nextElementSibling,
 }));
 let timeout;
 
@@ -28,8 +30,15 @@ function update() {
     label.textContent = words[key][pluralRules.select(value)] ?? words[key].many;
   }
 
-  ended.hidden = now < target;
-  if (now < target) timeout = window.setTimeout(update, 1000 - (now % 1000));
+  if (now < target) {
+    if (heading.textContent !== initialHeading) heading.textContent = initialHeading;
+    timeout = window.setTimeout(update, 1000 - (now % 1000));
+  } else if (now < dayEnd) {
+    heading.textContent = 'Сьогодні наш день!';
+    timeout = window.setTimeout(update, dayEnd - now);
+  } else {
+    heading.textContent = 'Дякуємо, що були з нами!';
+  }
 }
 
 document.addEventListener('visibilitychange', () => {

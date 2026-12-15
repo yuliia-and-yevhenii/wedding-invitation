@@ -29,3 +29,19 @@ for (const path of ['__review','materials','.env','.git']) {
   assert.ok(!existsSync(join('dist',path)), 'Зайві матеріали у збірці — ' + path);
 }
 console.log('Перевірено ресурси сайту — ' + links.size);
+
+const target = Number(html.match(/data-countdown="(\d+)"/)?.[1]);
+const dayEnd = Number(html.match(/data-day-end="(\d+)"/)?.[1]);
+assert.equal(target, Date.parse(times[0]), 'Таймер має відлічувати до початку весілля');
+assert.ok(dayEnd > target && dayEnd - target <= 25 * 3600000, 'Перевірте час закінчення дня весілля');
+
+const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]));
+for (const [, type, value] of html.matchAll(/\s(href|aria-labelledby|aria-describedby|for)="([^"]+)"/g)) {
+  if (type === 'href' && !value.startsWith('#')) continue;
+  for (const id of value.replace(/^#/, '').split(/\s+/)) {
+    assert.ok(ids.has(id), 'Посилання на відсутній елемент — ' + id);
+  }
+}
+for (const [, url] of html.matchAll(/property="og:(?:url|image)" content="([^"]+)"/g)) {
+  assert.equal(new URL(url).protocol, 'https:', 'Для прев’ю потрібна абсолютна HTTPS-адреса');
+}

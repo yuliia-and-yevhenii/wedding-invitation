@@ -5,19 +5,26 @@ const { closing, names } = Astro.props;
 <footer class="closing section-shell" aria-labelledby="closing-title">
   <figure class="closing-photo framed-photo" data-reveal
     style={{ '--phone': closing.position.phone, '--desktop': closing.position.desktop }}>
-    <Picture src={closing.image} alt={closing.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 54vw, 90vw" />
+    <Picture src={closing.image} alt={closing.alt} formats={['avif']} fallbackFormat="webp" widths={[480, 800, 1200]} sizes="(min-width: 1024px) 46vw, (min-width: 768px) 48vw, 90vw" />
     {closing.caption && <figcaption>{closing.caption}</figcaption>}
   </figure>
   <div class="closing-copy" data-reveal>
     <img src={`${import.meta.env.BASE_URL}decor/botanical.png`} alt="" width="142" height="82" loading="lazy" />
-    <p class="eyebrow">З любов’ю</p>
+    <p class="eyebrow">З любов’ю,</p>
     <h2 class="script-heading" id="closing-title">{names.join(' та ')}</h2>
-    <div class="contacts">
-      <h3>Контакти</h3>
-      {closing.contacts.length
-        ? <ul>{closing.contacts.map(contact => <li>{contact.name} <a href={`tel:${contact.number}`}>{contact.label ?? contact.number}</a></li>)}</ul>
-        : <p class="small-note">Додамо згодом.</p>}
-    </div>
-    <a class="button button-small" href="#top">На початок</a>
+    {closing.contacts.length > 0 && (
+      <div class="contacts">
+        <h3>Контакти</h3>
+        <ul>{closing.contacts.map(contact => (
+          <li><a href={`tel:${contact.number}`}>{contact.name} <span>{contact.label ?? contact.number}</span></a></li>
+        ))}</ul>
+      </div>
+    )}
+    <a class="back-top" href="#top">
+      <svg aria-hidden="true" width="16" height="21" viewBox="0 0 16 21" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="M8 20V2M1 9l7-7 7 7" />
+      </svg>
+      На початок
+    </a>
   </div>
 </footer>

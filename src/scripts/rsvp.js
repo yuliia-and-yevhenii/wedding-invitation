@@ -18,6 +18,9 @@ let saved = false;
 function report(state, message) {
   status.dataset.state = state;
   status.textContent = message;
+  if (state === 'preview' || state === 'error') {
+    status.scrollIntoView({ block: 'nearest' });
+  }
 }
 
 function setError(error, message, fields) {
@@ -40,7 +43,7 @@ function updateDrinks() {
 }
 
 form.addEventListener('input', (event) => {
-  status.textContent = '';
+  report('', '');
   if (endpoint) submit.textContent = 'Надіслати відповідь';
   if (event.target === name) setError(nameError, '', [name]);
   if (event.target.name === 'attendance') {
@@ -57,7 +60,7 @@ form.addEventListener('submit', async (event) => {
   const hasAttendance = ['yes', 'no'].includes(form.elements.attendance.value);
   setError(nameError, hasFullName ? '' : 'Введіть ім’я та прізвище.', [name]);
   setError(attendanceError, hasAttendance ? '' : 'Оберіть відповідь про присутність.', attendance);
-  status.textContent = '';
+  report('', '');
 
   if (!hasFullName || !hasAttendance) {
     (hasFullName ? attendance[0] : name).focus();
@@ -94,14 +97,14 @@ form.addEventListener('submit', async (event) => {
       : 'Дякуємо, що повідомили. Вашу відповідь збережено.');
     status.tabIndex = -1;
     status.focus({ preventScroll: true });
-    status.scrollIntoView({ block: 'nearest' });
+    form.scrollIntoView({ block: 'nearest' });
   } catch (error) {
-    report('error', error.message === 'invalid'
-      ? 'Не вдалося прийняти анкету. Перевірте дані або спробуйте ще раз пізніше.'
-      : 'Не вдалося підтвердити запис. Поля залишилися заповненими. Спробуйте надіслати ще раз.');
     fields.disabled = false;
     submit.disabled = false;
     submit.textContent = 'Повторити надсилання';
+    report('error', error.message === 'invalid'
+      ? 'Не вдалося прийняти анкету. Перевірте дані або спробуйте ще раз пізніше.'
+      : 'Не вдалося підтвердити запис. Поля залишилися заповненими. Спробуйте надіслати ще раз.');
   }
 });
 

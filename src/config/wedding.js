@@ -62,5 +62,5 @@ export const wedding = {
   },
   decor: { callas },
   indexing: false,
-  social: { siteUrl: null, imageUrl: null },
+  social: { siteUrl: null, imageUrl: null, imageAlt: null },
 };

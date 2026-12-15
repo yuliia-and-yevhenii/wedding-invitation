@@ -1,6 +1,6 @@
 ---
 import { DateTime } from 'luxon';
-const { rsvp } = Astro.props;
+const { rsvp, names } = Astro.props;
 const deadline = rsvp.deadline && DateTime.fromISO(rsvp.deadline, { zone: 'Europe/Kyiv', locale: 'uk' });
 if (deadline && (!deadline.isValid || deadline.toISODate() !== rsvp.deadline)) {
   throw new Error('Вкажіть кінцеву дату відповіді у форматі РРРР-ММ-ДД.');
@@ -12,12 +12,12 @@ if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exe
 ---
 <section class="section-shell rsvp" id="rsvp" aria-labelledby="rsvp-title">
   <div class="rsvp-copy" data-reveal>
-    <h2 class="script-heading" id="rsvp-title">Чи будете з нами?</h2>
-    <p>Будь ласка, підтвердьте, чи зможете розділити з нами цей день.</p>
+    <h2 class="script-heading" id="rsvp-title">Чи будете <span>з нами?</span></h2>
+    <p id="rsvp-note">Заповніть окрему анкету для кожного гостя.</p>
+    <p class="rsvp-privacy">{endpoint
+      ? `Відповіді побачать ${names.join(' та ')}.`
+      : 'У цьому режимі відповіді не зберігаються.'}</p>
     {deadline && <p class="rsvp-deadline">Чекаємо на вашу відповідь до <time datetime={rsvp.deadline}>{deadline.toFormat('d MMMM yyyy')}</time>.</p>}
-    <p class="draft-note" id="rsvp-note">{endpoint
-      ? 'Будь ласка, заповніть окрему анкету для кожного гостя. Відповіді побачать Юлія та Євгеній.'
-      : 'У цій версії можна перевірити анкету. Відповіді не зберігаються.'}</p>
   </div>
   <form class="rsvp-form" method="post" data-rsvp data-endpoint={endpoint || undefined} aria-describedby="rsvp-note" novalidate data-reveal>
     <input class="rsvp-extra" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -28,22 +28,23 @@ if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exe
         <p id="name-error" class="field-error" hidden></p>
       </div>
       <fieldset class="form-field" aria-describedby="attendance-error">
-        <legend>Чи зможете ви бути присутніми? <span aria-hidden="true">*</span></legend>
+        <legend>Ваша відповідь <span aria-hidden="true">*</span></legend>
         <div class="choice-list attendance-choices">
           <label><input type="radio" name="attendance" value="yes" required /> <span>Так, з радістю</span></label>
-          <label><input type="radio" name="attendance" value="no" /> <span>На жаль, не зможу</span></label>
+          <label><input type="radio" name="attendance" value="no" /> <span>На жаль, не зможу</span></label>
         </div>
         <p id="attendance-error" class="field-error" hidden></p>
       </fieldset>
-      <fieldset class="form-field" data-drinks hidden disabled>
+      <fieldset class="form-field" aria-describedby="drinks-note" data-drinks hidden disabled>
         <legend>Яким напоям віддаєте перевагу?</legend>
+        <p id="drinks-note">Можна обрати кілька або пропустити.</p>
         <div class="choice-list drink-choices">
           {rsvp.drinks.map(drink => <label><input type="checkbox" name="drinks" value={drink} /> <span>{drink}</span></label>)}
         </div>
       </fieldset>
     </fieldset>
     <button class="button button-solid" type="submit" disabled data-rsvp-submit>{endpoint ? 'Надіслати відповідь' : 'Перевірити анкету'}</button>
-    <p class="form-status" data-rsvp-status aria-live="polite"></p>
+    <p class="form-status" data-rsvp-status role="status" aria-atomic="true"></p>
     <button type="button" class="button" data-another hidden>Заповнити за іншого гостя</button>
     <noscript><p>Для роботи з анкетою увімкніть JavaScript.</p></noscript>
   </form>
