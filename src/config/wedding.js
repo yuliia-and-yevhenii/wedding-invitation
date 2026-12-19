@@ -4,6 +4,7 @@ import gardenPhone from '../assets/callas-phone.png';
 import pavilion from '../assets/pavilion.png';
 import pool from '../assets/shepit-pool.jpg';
 import path from '../assets/shepit-path.jpg';
+import proposal from '../assets/proposal.webp';
 import couple from '../assets/couple.webp';
 import callas from '../assets/callas.webp';
 
@@ -18,6 +19,11 @@ export const wedding = {
     alt: 'Білі кали в золотавому світлі саду',
   },
   invitation: 'Хочемо обійняти вас у день нашого весілля. Будемо щасливі святкувати разом!',
+  proposal: {
+    image: proposal,
+    alt: 'Євгеній освідчується Юлії на гірській дорозі',
+    position: { phone: '50% 86%', desktop: '50% 86%' },
+  },
   venue: {
     image: pavilion,
     position: { phone: '92% 50%', desktop: '92% 50%' },
