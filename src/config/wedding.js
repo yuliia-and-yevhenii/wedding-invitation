@@ -60,9 +60,9 @@ export const wedding = {
   },
   closing: {
     image: couple,
-    position: { phone: '50% 50%', desktop: '50% 50%' },
-    alt: 'Пара на пікніку в літньому полі',
-    caption: 'Ілюстративне фото пари',
+    position: { phone: '50% 88%', desktop: '50% 65%' },
+    alt: 'Юлія та Євгеній на тлі моря й прибережного містечка',
+    caption: null,
     contacts: [],
   },
   decor: { callas },
