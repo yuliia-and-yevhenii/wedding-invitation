@@ -35,19 +35,13 @@ const photos = await Promise.all([venue, ...(venue.gallery ?? [])].map(async (ph
       </div>)}
     </dl>}
     {venue.transport && <p class="venue-transport">{venue.transport}</p>}
-    <div class="venue-actions">
-      {sharedMap && <a class="button button-solid" href={sharedMap} target="_blank" rel="noopener noreferrer">
-        <svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
-          <path d="M16 8c0 4.7-7 11.6-7 11.6S2 12.7 2 8a7 7 0 1 1 14 0Z" />
-          <circle cx="9" cy="8" r="2.5" />
-        </svg>
-        Прокласти маршрут
-      </a>}
-      {venue.website && <a class="venue-website" href={venue.website} target="_blank" rel="noopener noreferrer">
-        Сайт комплексу
-        <svg width="13" height="13" aria-hidden="true" stroke="currentColor" stroke-width="1.4" fill="none" viewBox="0 0 14 14"><path d="M2 12 12 2M2 2h10v10"/></svg>
-      </a>}
-    </div>
+    {sharedMap && <a class="button button-solid venue-route" href={sharedMap} target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.45">
+        <path d="M16 8c0 4.7-7 11.6-7 11.6S2 12.7 2 8a7 7 0 1 1 14 0Z" />
+        <circle cx="9" cy="8" r="2.5" />
+      </svg>
+      Прокласти маршрут
+    </a>}
   </div>
   <dialog class="venue-viewer" aria-label={`Світлини ${venue.name}`}>
     <button type="button" class="viewer-close" aria-label="Закрити">

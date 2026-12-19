@@ -2,7 +2,7 @@ import { drinks } from '../lib/drinks.mjs';
 import gardenWide from '../assets/callas-wide.png';
 import gardenPhone from '../assets/callas-phone.png';
 import pavilion from '../assets/pavilion.png';
-import glass from '../assets/shepit-glass.jpg';
+import pool from '../assets/shepit-pool.jpg';
 import path from '../assets/shepit-path.jpg';
 import couple from '../assets/couple.webp';
 import callas from '../assets/callas.webp';
@@ -25,10 +25,9 @@ export const wedding = {
     caption: 'Павільйон серед сосен · ілюстрація',
     gallery: [
       { image: path, alt: 'Доріжка між соснами в SHEPIT Relax Park', caption: 'Територія парку' },
-      { image: glass, alt: 'Світла зала ресторану зі скляним дахом', caption: 'Скляна зала' },
+      { image: pool, alt: 'Відкритий басейн із шезлонгами серед сосен у SHEPIT Relax Park', caption: 'Басейн серед сосен' },
     ],
     name: 'SHEPIT Relax Park',
-    website: 'https://theshepit.com/',
     address: 'вул. Курортна, 9, Пісківка, Київська область',
     ceremony: { details: null, mapUrl: null },
     banquet: { details: null, mapUrl: null },
@@ -47,9 +46,8 @@ export const wedding = {
     ],
   },
   wishes: [
-    { title: 'Квіти', illustration: 'flower', text: null },
-    { title: 'Подарунки', illustration: 'gift', text: null },
-    { title: 'Деталі', illustration: 'letter', text: null },
+    'Замість квітів будемо раді пляшечці чогось смачного.',
+    'Одного затишного вечора ми відкоркуємо її, переглянемо весільні фото й піднімемо келихи за вас!',
   ],
   chat: {
     url: null,

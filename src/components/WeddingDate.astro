@@ -10,7 +10,7 @@ const days = [-2, -1, 0, 1, 2].map(offset => event.plus({ days: offset }));
       <h2 class="script-heading" id="calendar-title">{month}</h2>
       <time datetime={event.toISO()}>
         {local.toFormat('cccc · d MMMM yyyy')}
-        <span>{local.toFormat('HH:mm')} за Києвом</span>
+        <span>{local.toFormat('HH:mm')}</span>
       </time>
       <a class="calendar-save" download="wedding.ics" href={`${import.meta.env.BASE_URL}wedding.ics`}>
         <svg width="19" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none" viewBox="0 0 20 21">

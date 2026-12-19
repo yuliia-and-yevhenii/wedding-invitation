@@ -1,23 +1,11 @@
----
-const { name } = Astro.props;
----
 <svg viewBox="0 0 100 80" width="100" height="80" aria-hidden="true" fill="none"
-  stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
-  {name === 'flower' && <g>
-    <path d="M25 73Q44 56 49 34C50 24 42 18 37 16Q61 1 78 15C68 13 67 36 49 39M37 16Q59 31 66 16Q68 12 74 14M49 36Q49 27 42 21M55 32Q63 29 66 21"/>
-    <path d="M34 62C35 47 19 48 17 30Q45 35 36 59M21 35Q33 47 35 55M33 65C42 55 50 37 80 44C65 47 63 62 38 62M48 57Q60 48 70 46"/>
-    <path d="M54 22Q59 10 61 14L58 22M16 72Q34 67 46 67" stroke="#ae874b" />
-  </g>}
-  {name === 'gift' && <g>
-    <path d="M21 35H79V68H21ZM17 26H83V35H17ZM45 26V68M55 26V68M50 26C32 25 23 17 30 10S50 20 50 26C51 19 66 3 72 11S66 25 50 26Z"/>
-    <path d="M31 13Q38 13 47 24M70 14Q65 12 54 24M46 26Q43 35 31 43L36 44L35 50Q43 44 46 37M54 27Q57 36 70 42L65 44L66 49Q60 46 55 38"/>
-    <path d="M49 37V66M50 30V33M24 64H41M59 64H75M25 39H31M70 39H75" stroke="#ae874b"/>
-  </g>}
-  {name === 'letter' && <g>
-    <path d="M16 31L50 8L84 31V68H16ZM16 31L44 48M84 31L56 48M16 68L44 47M84 68L56 47"/>
-    <path d="M25 36V19H75V36" fill="#f8f5ec"/>
-    <path d="M36 44L25 37V19H75V37L64 44M34 26H66M34 31H60M34 36H51"/>
-    <circle cx="50" cy="47" r="8" fill="#f8f5ec" stroke="#ae874b" />
-    <path d="M50 51Q42 45 47 44Q49 43 50 46Q51 43 53 44Q58 45 50 51ZM25 65L41 53M75 65L59 53" stroke="#ae874b"/>
-  </g>}
+  stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+  {[1, -1].map(direction => (
+    <g transform={`translate(50 0) scale(${direction} 1) rotate(22 -11 16)`}>
+      <path d="M-21 11H-2C-1 25 -2 43 -11.5 45C-21 43 -22 25 -21 11ZM-11.5 45V65M-22 68Q-11.5 61 -1 68Z" />
+      <path d="M-18 22L-5 27Q-5 40 -11.5 42Q-18 40 -18 22Z" fill="#d2bc8d" fill-opacity=".48" stroke="none" />
+      <path d="M-18 22L-5 27M-15 30L-14.6 30M-10 35L-9.6 35M-8 20L-7.6 20" stroke="#a17c46" />
+    </g>
+  ))}
+  <path d="M50 6V1M44 7L41 3M56 7L59 3" stroke="#a17c46" />
 </svg>

@@ -1,19 +1,16 @@
 ---
 import WishIllustration from './WishIllustration.astro';
 const { wishes } = Astro.props;
-const ready = wishes.filter(wish => wish.text);
 ---
-<section class="wishes section-shell" aria-labelledby="wishes-title">
-  <div class="wishes-heading" data-reveal>
-    <img src={`${import.meta.env.BASE_URL}decor/bow.webp`} alt="" width="180" height="113" />
-    <h2 class="script-heading" id="wishes-title">Побажання</h2>
-  </div>
-  <ul class="wishes-list" data-reveal>
-    {(ready.length ? ready : wishes).map(wish => <li>
-      <WishIllustration name={wish.illustration} />
-      <h3>{wish.title}</h3>
-      {wish.text && <p>{wish.text}</p>}
-    </li>)}
-  </ul>
-  {!ready.length && <p class="wishes-pending small-note">Поділимося побажаннями трохи згодом.</p>}
-</section>
+{wishes.length > 0 && (
+  <section class="wishes section-shell" id="wishes" aria-labelledby="wishes-title">
+    <div class="wishes-note" data-reveal>
+      <img src={`${import.meta.env.BASE_URL}decor/bow.webp`} alt="" width="180" height="113" loading="lazy" />
+      <h2 class="script-heading" id="wishes-title">Побажання</h2>
+      {wishes.map(text => <p>{text}</p>)}
+    </div>
+    <div class="wishes-divider" aria-hidden="true">
+      <WishIllustration />
+    </div>
+  </section>
+)}
