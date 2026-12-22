@@ -1,6 +1,6 @@
 ---
 import { DateTime } from 'luxon';
-const { rsvp, names } = Astro.props;
+const { rsvp } = Astro.props;
 const deadline = rsvp.deadline && DateTime.fromISO(rsvp.deadline, { zone: 'Europe/Kyiv', locale: 'uk' });
 if (deadline && (!deadline.isValid || deadline.toISODate() !== rsvp.deadline)) {
   throw new Error('Вкажіть кінцеву дату відповіді у форматі РРРР-ММ-ДД.');
@@ -10,13 +10,11 @@ if (endpoint && !/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exe
   throw new Error('Вкажіть URL вебзастосунку Apps Script із закінченням /exec.');
 }
 ---
-<section class="section-shell rsvp" id="rsvp" aria-labelledby="rsvp-title">
+<section class="rsvp" id="rsvp" aria-labelledby="rsvp-title">
   <div class="rsvp-copy" data-reveal>
     <h2 class="script-heading" id="rsvp-title">Чи будете <span>з нами?</span></h2>
     <p id="rsvp-note">Заповніть окрему анкету для кожного гостя.</p>
-    <p class="rsvp-privacy">{endpoint
-      ? `Відповіді побачать ${names.join(' та ')}.`
-      : 'У цьому режимі відповіді не зберігаються.'}</p>
+    {!endpoint && <p class="rsvp-preview">У цьому режимі відповіді не зберігаються.</p>}
     {deadline && <p class="rsvp-deadline">Чекаємо на вашу відповідь до <time datetime={rsvp.deadline}>{deadline.toFormat('d MMMM yyyy')}</time>.</p>}
   </div>
   <form class="rsvp-form" method="post" data-rsvp data-endpoint={endpoint || undefined} aria-describedby="rsvp-note" novalidate data-reveal>
