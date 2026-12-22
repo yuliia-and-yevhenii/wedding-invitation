@@ -1,12 +1,12 @@
 # Як оновити та опублікувати запрошення
 
-[Сайт](https://zembajulia.github.io/wedding-invitation/) · [Файли](https://github.com/zembajulia/wedding-invitation) · [Історія публікацій](https://github.com/zembajulia/wedding-invitation/actions/workflows/pages.yml)
+[Сайт](https://yuliia-and-yevhenii.github.io/wedding-invitation/) · [Файли](https://github.com/yuliia-and-yevhenii/wedding-invitation) · [Історія публікацій](https://github.com/yuliia-and-yevhenii/wedding-invitation/actions/workflows/pages.yml)
 
 Обрали GitHub Pages. Запрошення складається зі статичних файлів, а відповіді приймає окремий вебзастосунок Google. Для публічного репозиторію вистачає безплатного хостингу Pages. Кожне оновлення гілки `main` автоматично запускає перевірки й публікацію. Поточний сайт уже підключений.
 
 ## 1. Для швидкої зміни тексту через браузер
 
-1. Увійдіть у GitHub з акаунта з правом редагування. Відкрийте [налаштування весілля](https://github.com/zembajulia/wedding-invitation/blob/main/src/config/wedding.js).
+1. Увійдіть у GitHub з акаунта з правом редагування. Відкрийте [налаштування весілля](https://github.com/yuliia-and-yevhenii/wedding-invitation/blob/main/src/config/wedding.js).
 2. Натисніть олівець. Змініть потрібний текст між лапками, збережіть коми та дужки. Наприклад, замість `deadline: null` можна написати `deadline: '2027-06-01'`. Це лише приклад. Для апострофа в українських словах використовуйте знак **’**.
 3. Натисніть **Commit changes** і коротко опишіть зміну. Вибір **Commit directly to the main branch** опублікує її після перевірок. Для кількох пов’язаних правок зручніше скористатися наступним розділом і опублікувати все разом.
 4. У вкладці **Actions** виберіть останній запуск **GitHub Pages**. Дочекайтеся зелених позначок біля **build** та **deploy**. Відкрийте посилання з **deploy** у приватному вікні й перевірте змінений блок.
@@ -14,7 +14,7 @@
 ## 2. Для заміни фотографій або кількох змін одночасно
 
 1. Встановіть [Node.js 24 LTS](https://nodejs.org/), [GitHub Desktop](https://desktop.github.com/) і [Visual Studio Code](https://code.visualstudio.com/). GitHub Desktop доступний для Windows і macOS.
-2. У GitHub Desktop увійдіть у свій акаунт. Через **File → Clone repository → URL** додайте `https://github.com/zembajulia/wedding-invitation`. Виберіть локальну папку та натисніть **Clone**. Для вже завантаженого проєкту виберіть гілку **main**, потім **Fetch origin** і **Pull origin**, якщо є зміни.
+2. У GitHub Desktop увійдіть у свій акаунт. Через **File → Clone repository → URL** додайте `https://github.com/yuliia-and-yevhenii/wedding-invitation`. Виберіть локальну папку та натисніть **Clone**. Для вже завантаженого проєкту виберіть гілку **main**, потім **Fetch origin** і **Pull origin**, якщо є зміни.
 3. Відкрийте у VS Code папку, де лежить `package.json`. Виберіть **Terminal → New Terminal**. Вводьте по одній команді з нового рядка. Команду `npm ci` достатньо виконати після встановлення та після зміни залежностей.
 
 ```sh
@@ -43,7 +43,7 @@ npm run preview
 1. У GitHub Desktop виберіть **File → New repository**, дайте назву та створіть папку. Скопіюйте туди вміст вихідного архіву разом із `.github` та `.gitignore`. Перевірте, що `package.json` лежить безпосередньо в новій папці.
 2. Перегляньте зміни та виберіть **Commit to main → Publish repository**. Для безплатного публічного розміщення відкрийте репозиторій для всіх, лише якщо весь його вміст дозволено публікувати. Фотографії у вихідному коді також стають загальнодоступними. У копії для іншої події спочатку приберіть стару адресу `rsvp.endpoint`.
 3. На GitHub у **Settings → Pages → Build and deployment → Source** виберіть **GitHub Actions**. У **Actions → GitHub Pages → Run workflow** запустіть гілку **main**. Після завершення сайт доступний за адресою з **Settings → Pages**.
-4. Файл `.github/workflows/pages.yml` визначає адресу і префікс шляху автоматично. Для локального відтворення поточної збірки в Bash виконайте `PAGES_ORIGIN=https://zembajulia.github.io PAGES_BASE=/wedding-invitation/ npm run build`. Після зміни адреси перевірте посилання на картинку для месенджерів.
+4. Файл `.github/workflows/pages.yml` визначає адресу і префікс шляху автоматично. Для локального відтворення поточної збірки в Bash виконайте `PAGES_ORIGIN=https://yuliia-and-yevhenii.github.io PAGES_BASE=/wedding-invitation/ npm run build`. Після зміни адреси перевірте посилання на картинку для месенджерів.
 
 ## 4. Анкета й приватна Google Таблиця
 
@@ -57,7 +57,7 @@ npm run preview
 
 ## 5. Домен, HTTPS і прев’ю
 
-Без власного домену адреса Pages вже підтримує HTTPS. Якщо купили домен, перевірте право власності в налаштуваннях облікового запису GitHub. Далі в репозиторії відкрийте **Settings → Pages → Custom domain**, введіть домен та збережіть. Для піддомену на зразок `www` додайте у свого реєстратора запис CNAME з ціллю `zembajulia.github.io` без шляху. Для кореневого домену дотримуйтеся [актуальних вказівок GitHub щодо DNS](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Після перевірки DNS і випуску сертифіката ввімкніть **Enforce HTTPS**. Повторно запустіть workflow і перевірте фотографії, стилі та кнопки за новою адресою.
+Без власного домену адреса Pages вже підтримує HTTPS. Якщо купили домен, перевірте право власності в налаштуваннях облікового запису GitHub. Далі в репозиторії відкрийте **Settings → Pages → Custom domain**, введіть домен та збережіть. Для піддомену на зразок `www` додайте у свого реєстратора запис CNAME з ціллю `yuliia-and-yevhenii.github.io` без шляху. Для кореневого домену дотримуйтеся [актуальних вказівок GitHub щодо DNS](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Після перевірки DNS і випуску сертифіката ввімкніть **Enforce HTTPS**. Повторно запустіть workflow і перевірте фотографії, стилі та кнопки за новою адресою.
 
 Адреса сторінки для месенджерів підставляється під час збірки Pages. Поточна картинка — `public/invitation.jpg`. Для зміни прев’ю покладіть JPG 1200 × 630 у `public/`, впишіть ім’я файлу без початкової косої риски в `social.imageUrl`, а короткий опис у `social.imageAlt`. Під час публікації сайт автоматично додасть домен і шлях репозиторію. Переконайтеся, що файл відкривається за цією адресою. Перевірте попередній перегляд посилання у власній чернетці повідомлення. Деякі месенджери кешують старий файл, тож для нового зображення допоможе інша назва.
 
