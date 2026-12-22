@@ -7,14 +7,8 @@ import path from '../assets/shepit-path.jpg';
 import proposal from '../assets/proposal.webp';
 import couple from '../assets/couple.webp';
 import satin from '../assets/dress/satin.webp';
-import sageDress from '../assets/dress/sage-dress.webp';
-import blushDress from '../assets/dress/blush-dress.webp';
-import mochaSuit from '../assets/dress/mocha-suit.webp';
-import butterDress from '../assets/dress/butter-dress.webp';
-import caramelSuit from '../assets/dress/caramel-suit.webp';
-import sageShirt from '../assets/dress/sage-shirt.webp';
-import oliveSuit from '../assets/dress/olive-suit.webp';
-import blushShirt from '../assets/dress/blush-shirt.webp';
+import women from '../assets/dress/women.webp';
+import men from '../assets/dress/men.webp';
 
 export const wedding = {
   names: ['Юлія', 'Євгеній'],
@@ -49,38 +43,23 @@ export const wedding = {
     mapUrl: 'https://www.google.com/maps/dir/?api=1&destination=вул.+Курортна+9,+Пісківка,+Київська+область,+Україна',
   },
   dressCode: {
-    text: 'Будемо раді, якщо ви оберете для свого образу один або кілька пастельних відтінків із нашої палітри.',
+    text: 'Будемо раді бачити вас у кольорах нашого весілля. Обирайте відтінки, які вам до душі.',
     satin,
+    paletteAlt: 'Відтінки коричневого й зеленого від світліших до темніших, ніжно-рожевий і світло-жовтий.',
     // Номер зразка на фото атласу (зліва направо, спершу верхній ряд).
     colors: [
-      { name: 'Какао', hex: '#B08D7A', tile: 1 },
-      { name: 'Карамель', hex: '#CDA582', tile: 2 },
-      { name: 'Лате', hex: '#E0C7AC', tile: 3 },
-      { name: 'Пудра', hex: '#F3CACC', tile: 4 },
-      { name: 'Олива', hex: '#A6AD80', tile: 5 },
-      { name: 'Шавлія', hex: '#B4C1AB', tile: 6 },
-      { name: 'Фісташка', hex: '#D2DBAC', tile: 7 },
-      { name: 'Ваніль', hex: '#F9E5A8', tile: 8 },
+      { hex: '#BB8054', tile: 1 },
+      { hex: '#754733', tile: 2 },
+      { hex: '#41251D', tile: 3 },
+      { hex: '#F3CACC', tile: 4 },
+      { hex: '#777E51', tile: 5 },
+      { hex: '#505629', tile: 6 },
+      { hex: '#2A391C', tile: 7 },
+      { hex: '#F9E5A8', tile: 8 },
     ],
     collections: [
-      {
-        label: 'Для неї',
-        looks: [
-          { image: sageDress, alt: 'Атласна сукня на одне плече у відтінку шавлії' },
-          { image: blushDress, alt: 'Ніжно-рожева сукня міді з відкритими плечима' },
-          { image: mochaSuit, alt: 'Брючний костюм кольору какао з шовковим топом' },
-          { image: butterDress, alt: 'Світло-жовта сукня з пишною спідницею' },
-        ],
-      },
-      {
-        label: 'Для нього',
-        looks: [
-          { image: caramelSuit, alt: 'Карамельний костюм із вершково-жовтою сорочкою' },
-          { image: sageShirt, alt: 'Сорочка кольору шавлії та штани кольору лате' },
-          { image: oliveSuit, alt: 'Оливковий костюм із ніжно-рожевою сорочкою' },
-          { image: blushShirt, alt: 'Пудрово-рожева сорочка та світло-коричневі штани' },
-        ],
-      },
+      { image: women, alt: 'Вісім жіночих образів' },
+      { image: men, alt: 'Вісім чоловічих образів' },
     ],
   },
   wishes: [

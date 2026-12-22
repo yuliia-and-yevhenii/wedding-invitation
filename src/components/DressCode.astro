@@ -2,61 +2,37 @@
 import { Image } from 'astro:assets';
 import '../styles/dress-code.css';
 const { dressCode } = Astro.props;
-const { colors, collections } = dressCode;
 ---
 <section class="dark-section dress-code" id="dress-code" aria-labelledby="dress-title">
   <div class="section-shell">
     <div class="dress-intro" data-reveal>
       <h2 class="script-heading" id="dress-title">Дрес-код</h2>
       <p>{dressCode.text}</p>
-      <ul class="dress-palette" aria-label="Кольори дрес-коду">
-        {colors.map(({ name, tile, hex }) => (
-          <li>
-            <span class="dress-sample" aria-hidden="true" style={{ backgroundColor: hex }}>
-              {tile && <img src={dressCode.satin.src} loading="lazy" alt=""
-                width={dressCode.satin.width} height={dressCode.satin.height}
-                style={{ left: `-${(tile - 1) % 4 * 100}%`, top: `-${Math.floor((tile - 1) / 4) * 100}%` }} />}
-            </span>
-            {name}
-          </li>
+      <div class="dress-palette" role="img" aria-label={dressCode.paletteAlt}>
+        {dressCode.colors.map(({ tile, hex }) => (
+          <span class="dress-sample" style={{ backgroundColor: hex }}>
+            {tile && <img src={dressCode.satin.src} loading="lazy" alt=""
+              width={dressCode.satin.width} height={dressCode.satin.height}
+              style={{ left: `-${(tile - 1) % 4 * 100}%`, top: `-${Math.floor((tile - 1) / 4) * 100}%` }} />}
+          </span>
         ))}
-      </ul>
-    </div>
-    <div class="dress-looks" data-reveal>
-      <div class="looks-heading">
-        <h3 class="script-heading" id="looks-title">Для натхнення</h3>
-        <div class="looks-switch" role="group" aria-label="Добірки образів" hidden>
-          {collections.map(({ label }, i) => (
-            <button type="button" aria-controls={`looks-${i}`} aria-pressed={i === 0}>{label}</button>
-          ))}
-        </div>
       </div>
-      {collections.map(({ label, looks }, i) => (
-        <div class="looks-album" data-album={`Образи для натхнення · ${label}`} id={`looks-${i}`}>
-          {looks.map(({ image, alt }) => (
-            <a href={image.src} aria-label={`Збільшити фото. ${alt}`}>
-              <Image src={image} alt={alt} widths={[200, 320, 508]} format="webp" quality={84}
-                sizes="(max-width: 767px) 44vw, (min-width: 1250px) 244px, 20vw" />
-            </a>
-          ))}
-        </div>
-      ))}
     </div>
+    <details class="dress-looks">
+      <summary>
+        <span class="script-heading">Для натхнення</span>
+        <svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M1 1l10 9 10-9" />
+        </svg>
+      </summary>
+      <div class="looks-album" data-album="Образи для натхнення">
+        {dressCode.collections.map(({ image, alt }) => (
+          <a href={image.src} aria-label={`Збільшити колаж. ${alt}`}>
+            <Image src={image} alt={alt} widths={[480, 800, 1122]} format="webp" quality={86}
+              sizes="(max-width: 767px) 88vw, (min-width: 1120px) 465px, 42vw" loading="lazy" />
+          </a>
+        ))}
+      </div>
+    </details>
   </div>
 </section>
-
-<script>
-  const switcher = document.querySelector('.looks-switch');
-  const choices = Array.from(switcher.querySelectorAll('button'));
-  function choose(selected) {
-    for (const button of choices) {
-      button.setAttribute('aria-pressed', String(button === selected));
-      document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
-    }
-  }
-  if (choices.length > 1) {
-    choices.forEach(button => button.addEventListener('click', () => choose(button)));
-    choose(choices[0]);
-    switcher.hidden = false;
-  }
-</script>

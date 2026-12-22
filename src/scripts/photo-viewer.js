@@ -12,7 +12,8 @@ function show(index) {
   photo.alt = thumb.alt;
   photo.src = thumb.currentSrc || thumb.src;
   stage.replaceChildren(photo);
-  caption.textContent = `${current + 1} / ${prints.length} · ${print.dataset.caption ?? thumb.alt}`;
+  const count = `${current + 1} / ${prints.length}`;
+  caption.textContent = print.dataset.caption ? `${count} · ${print.dataset.caption}` : count;
 
   // Keep the thumbnail visible while the full picture downloads.
   const full = new Image();
