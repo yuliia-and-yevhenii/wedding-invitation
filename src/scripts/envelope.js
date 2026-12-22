@@ -4,6 +4,7 @@ const letter = hero.querySelector('.env-sheet');
 const hint = hero.querySelector('.env-hint');
 const target = hero.querySelector('#open-letter');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const desktop = matchMedia('(min-width: 768px)');
 
 function smooth(progress, from, to) {
   const t = Math.max(0, Math.min(1, (progress - from) / (to - from)));
@@ -31,18 +32,23 @@ const folds = [
 });
 
 let distance;
+let headerHeight;
 let pending = false;
 let last;
 function draw() {
   pending = false;
-  const progress = reduced.matches ? 1 : Math.max(0, Math.min(1, scrollY / distance));
+  const offset = Math.max(0, scrollY);
+  const progress = reduced.matches ? 1 : Math.min(1, offset / distance);
   if (progress === last) return;
   last = progress;
 
   folds.forEach(fold => fold(progress));
   hint.style.opacity = 1 - smooth(progress, 0, .23);
   hint.style.visibility = progress >= .23 ? 'hidden' : 'visible';
-  scene.style.setProperty('--opened', smooth(progress, .08, 1));
+  // On desktop the flowers follow the envelope. Finish centering both
+  // as the header leaves, so they stay still while the flaps unfold.
+  const centered = desktop.matches ? Math.min(1, offset / headerHeight) : smooth(progress, .08, 1);
+  scene.style.setProperty('--opened', centered);
   const lift = smooth(progress, .25, 1);
   letter.style.transform = `translateY(${(1 - lift) * 8}%) scale(${.956 + .044 * lift})`;
 }
@@ -50,7 +56,9 @@ function draw() {
 function measure() {
   hero.classList.toggle('can-fold', !reduced.matches);
   // The hint's link and scrolling must both finish on the same still frame.
-  distance = Math.max(1, hero.offsetTop + target.offsetTop);
+  headerHeight = Math.max(1, hero.offsetTop);
+  distance = headerHeight + target.offsetTop;
+  last = undefined;
   draw();
 }
 
