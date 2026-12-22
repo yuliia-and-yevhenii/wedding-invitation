@@ -3,8 +3,8 @@ import { getImage } from 'astro:assets';
 import '../styles/envelope.css';
 
 const { hero, names, event } = Astro.props;
-// The three layers reuse one image on phones and two on desktop.
-const [portrait, wide] = await Promise.all([hero.phone, hero.image].map(src =>
+// The mobile composition is a single layer. Only desktop moves the flowers.
+const [portrait, wide] = await Promise.all([hero.corner, hero.image].map(src =>
   getImage({ src, format: 'webp', quality: 85 })
 ));
 const date = event.setLocale('uk').toFormat('d MMMM yyyy');
@@ -20,28 +20,12 @@ const edge = [[0,0,100,0],[100,0,0,100],[100,100,-100,0],[0,100,0,-100]]
 ---
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-scene">
-    <picture class="garden-backdrop" aria-hidden="true">
-      <source media="(max-width: 767px)" srcset={portrait.src} />
-      <img src={wide.src} alt="" loading="eager" />
-    </picture>
-    <div class="garden-corner garden-start" aria-hidden="true">
-      <img src={portrait.src} alt="" loading="eager" fetchpriority="high" />
-    </div>
+    <div class="garden-backdrop" aria-hidden="true" style={{ backgroundImage: `url(${wide.src})` }}></div>
+    <div class="garden-corner garden-start" aria-hidden="true" style={{ backgroundImage: `url(${portrait.src})` }}></div>
     <picture class="garden-corner garden-end">
-      <source media="(max-width: 767px)" srcset={portrait.src} />
+      <source media="(max-width: 767px)" srcset={hero.phone.src} />
       <img class="hero-photo" src={wide.src} alt={hero.alt} loading="eager" fetchpriority="high" />
     </picture>
-    <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-      <defs>
-        <filter id="ivory" color-interpolation-filters="sRGB">
-          <feComponentTransfer>
-            <feFuncR type="table" tableValues=".31 .45 .61 .75 .858 .954 .997 1 1 1 1" />
-            <feFuncG type="table" tableValues=".275 .40 .563 .707 .827 .927 .984 .996 1 1 1" />
-            <feFuncB type="table" tableValues=".212 .333 .478 .612 .745 .857 .933 .97 .99 1 1" />
-          </feComponentTransfer>
-        </filter>
-      </defs>
-    </svg>
     <div class="env-group">
       <div class="env-case">
         <div class="env-sheet">

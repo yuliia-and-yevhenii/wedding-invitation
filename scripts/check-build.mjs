@@ -22,10 +22,10 @@ for (const asset of links) {
   assert.ok(asset.startsWith(base), 'Хибний шлях для GitHub Pages — ' + asset);
   assert.ok(existsSync(join('dist', asset.slice(base.length))), 'Відсутній файл — ' + asset);
 }
-for (const asset of ['decor/wing.webp','decor/tip.webp','fonts/great-vibes.woff2','fonts/cormorant-garamond.woff2']) {
+for (const asset of ['decor/ivory-wing.webp','decor/ivory-tip.webp','fonts/great-vibes.woff2','fonts/cormorant-garamond.woff2']) {
   assert.ok(links.has(base + asset), 'Відсутнє посилання — ' + asset);
 }
-for (const path of ['__review','materials','.env','.git']) {
+for (const path of ['__review','materials','.env','.git','decor/wing.webp','decor/tip.webp']) {
   assert.ok(!existsSync(join('dist',path)), 'Зайві матеріали у збірці — ' + path);
 }
 console.log('Перевірено ресурси сайту — ' + links.size);

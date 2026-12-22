@@ -37,7 +37,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper) url("/decor/paper.png"); }
-main { overflow: clip; }
 h1, h2, h3, p, figure, dl, ol, ul { margin: 0; }
 dd { margin: 0; }
 picture, img { display: block; }
@@ -522,6 +521,10 @@ section[id] { scroll-margin-top: 24px; }
     --shell: min(520px, calc(100% - 44px));
     --section: 64px;
   }
+
+  /* A mobile reveal must not pull content against a reversing swipe. */
+  [data-reveal] { overflow-anchor: none; }
+  [data-reveal].will-reveal { transform: none; }
 
   .site-header { min-height: 61px; padding: 7px 22px; }
   .nav-section[href="#dress-code"] { display: none; }

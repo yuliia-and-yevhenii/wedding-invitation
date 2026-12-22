@@ -1,6 +1,7 @@
 import { drinks } from '../lib/drinks.mjs';
 import gardenWide from '../assets/callas-wide.png';
-import gardenPhone from '../assets/callas-phone.png';
+import gardenCorner from '../assets/callas-phone.png';
+import gardenPhone from '../assets/callas-mobile.webp';
 import pavilion from '../assets/pavilion.webp';
 import pool from '../assets/shepit-pool.jpg';
 import path from '../assets/shepit-path.jpg';
@@ -17,6 +18,7 @@ export const wedding = {
   timeZone: 'Europe/Kyiv',
   hero: {
     image: gardenWide,
+    corner: gardenCorner,
     phone: gardenPhone,
     alt: 'Білі кали в золотавому світлі саду',
   },

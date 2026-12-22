@@ -113,8 +113,16 @@ def render(name,quality):
     val=111+78*np.tanh(slope*.78)+16*np.tanh(z*.32)
     val-=.98*np.maximum(0,shift(blur(z,3.2),(3,1))*7-z*6)
     val+=np.clip(blur(z,7)-blur(z,19),-2,2)*2
-    col=np.stack([val+4,val+3,val*.82-14],axis=2)
-    img=Image.fromarray(np.clip(np.dstack((col,alpha*255)),0,255).astype('uint8'))
+    # Shade the relief in ivory here. WebKit then only has to move the paper.
+    tones=np.array([[79,70,54],[115,102,85],[156,144,122],[191,180,156],
+                    [219,211,190],[243,236,219],[254,251,238],[255,254,247],[255,255,252]])
+    light=val+np.random.default_rng(73).normal(0,3.5,val.shape)
+    paper=np.stack([np.interp(light,np.arange(len(tones))*25.5,c) for c in tones.T],axis=2)
+    # Composite a soft shadow behind the cut edge, preserving its transparency.
+    shadow=(.68*blur(alpha,2)+.58*blur(alpha,13))*(1-alpha)
+    opacity=alpha+shadow
+    rgb=(paper*alpha[:,:,None]+np.array([36,30,17])*shadow[:,:,None])/np.maximum(opacity[:,:,None],1e-6)
+    img=Image.fromarray(np.clip(np.dstack((rgb,opacity*255)),0,255).astype('uint8'))
     img.save('public/decor/'+name+'.webp',quality=quality,method=6)
 canvas(423,1200)
 garland()
@@ -141,7 +149,7 @@ for row in [0,1]:
                 xx,yy,z=region(x,y,7)
                 v=np.hypot(xx,yy)
                 z+=1.55*np.exp(-((v-(2.96-row))/1.1)**2)-6*np.clip((3.30-row-v),0,1)
-render('wing',88)
+render('ivory-wing',88)
 canvas(700,612)
 curve([328,0],[27,8],[216,60],2.2)
 sprig([198,29],[299,135],[239,96],.96,4)
@@ -154,7 +162,7 @@ flower(443,77,46,.73,8)
 edge=(605-abs(X-350)*1.69-Y)/1.97
 alpha=np.clip(edge+.5,0,1)
 Z+=np.clip(edge/2,0,1)*1.52
-render('tip',82)
+render('ivory-tip',85)
 # A small seamless fibrous grain for all folds and the cotton insert.
 noise=rng.normal(0,1,(166,166))
 grain=noise*21+blur(noise,(.48,1.5),mode='wrap')*36+blur(noise,3,mode='wrap')*37

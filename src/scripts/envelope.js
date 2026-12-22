@@ -5,29 +5,26 @@ const hint = hero.querySelector('.env-hint');
 const target = hero.querySelector('#open-letter');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const desktop = matchMedia('(min-width: 768px)');
+const touch = matchMedia('(pointer: coarse)');
 
 function smooth(progress, from, to) {
   const t = Math.max(0, Math.min(1, (progress - from) / (to - from)));
   return t * t * (3 - 2 * t);
 }
 
-// A single reversible timeline. The outside flaps lift first, followed
-// by the two short flaps. Keep the printed text attached to the paper.
+// Project a quarter turn onto the paper plane. Only the hinged dimension
+// changes. No 3D sorting, masks or live shadow filters on the moving flaps.
 const folds = [
-  ['.env-left',   'Y', -1, 0,    .76, 1.02,  .13],
-  ['.env-right',  'Y',  1, .06,  .82,  .95, -.12],
-  ['.env-top',    'X',  1, .14,  .91,  .98,  .15],
-  ['.env-bottom', 'X', -1, .22,  .99,  .93, -.14],
-].map(([selector, axis, direction, start, end, light, change]) => {
+  ['.env-left',   'X', 0,   .76],
+  ['.env-right',  'X', .06, .82],
+  ['.env-top',    'Y', .14, .91],
+  ['.env-bottom', 'Y', .22, .99],
+].map(([selector, axis, start, end]) => {
   const panel = hero.querySelector(selector);
   return progress => {
     const turn = smooth(progress, start, end);
-    panel.style.visibility = turn === 1 ? 'hidden' : 'visible';
-    if (turn === 1) return;
-    const lift = Math.sin(Math.PI * turn);
-    panel.style.setProperty('--rotation', `rotate${axis}(${direction * 90 * turn}deg)`);
-    panel.style.setProperty('--light', light + change * lift);
-    panel.style.setProperty('--blur', `${1.8 + 2.6 * lift}cqw`);
+    const scale = turn === 1 ? 0 : Math.cos(turn * Math.PI / 2);
+    panel.style.transform = `scale${axis}(${scale})`;
   };
 });
 
@@ -45,17 +42,25 @@ function draw() {
   folds.forEach(fold => fold(progress));
   hint.style.opacity = 1 - smooth(progress, 0, .23);
   hint.style.visibility = progress >= .23 ? 'hidden' : 'visible';
-  // On desktop the flowers follow the envelope. Finish centering both
-  // as the header leaves, so they stay still while the flaps unfold.
+  // Keep the desktop flowers aligned with the envelope as the header leaves.
   const centered = desktop.matches ? Math.min(1, offset / headerHeight) : smooth(progress, .08, 1);
   scene.style.setProperty('--opened', centered);
   const lift = smooth(progress, .25, 1);
   letter.style.transform = `translateY(${(1 - lift) * 8}%) scale(${.956 + .044 * lift})`;
 }
 
+let width;
 function measure() {
   hero.classList.toggle('can-fold', !reduced.matches);
-  // The hint's link and scrolling must both finish on the same still frame.
+  // WebKit can run the module before the external CSS has arrived.
+  if (!getComputedStyle(hero).getPropertyValue('--scene-height')) return;
+  width = document.documentElement.clientWidth;
+  hero.style.removeProperty('--scene-height');
+  if (touch.matches || !desktop.matches) {
+    // Safari can resize the viewport in either scroll direction as its bars
+    // move. Keep the scene, envelope and scroll distance on one stable basis.
+    hero.style.setProperty('--scene-height', `${scene.getBoundingClientRect().height}px`);
+  }
   headerHeight = Math.max(1, hero.offsetTop);
   distance = headerHeight + target.offsetTop;
   last = undefined;
@@ -63,12 +68,24 @@ function measure() {
 }
 
 window.addEventListener('scroll', () => {
-  if (pending || reduced.matches) return;
+  if (!distance || pending || reduced.matches || (last === 1 && scrollY >= distance)) return;
   pending = true;
   requestAnimationFrame(draw);
 }, { passive: true });
-window.addEventListener('pageshow', measure);
-window.addEventListener('resize', measure);
+window.addEventListener('resize', () => {
+  if ((touch.matches || !desktop.matches) && width === document.documentElement.clientWidth) return;
+  measure();
+});
+window.addEventListener('pageshow', event => {
+  if (!distance) return measure();
+  if (!event.persisted) return;
+  if (width !== document.documentElement.clientWidth) measure();
+  else draw();
+});
 reduced.addEventListener('change', measure);
-new ResizeObserver(measure).observe(scene);
 measure();
+if (!distance) {
+  for (const sheet of document.querySelectorAll('link[rel="stylesheet"]')) {
+    if (!sheet.sheet) sheet.addEventListener('load', measure, { once: true });
+  }
+}

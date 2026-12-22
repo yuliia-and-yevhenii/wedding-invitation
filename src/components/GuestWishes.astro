@@ -5,7 +5,7 @@ const { wishes } = Astro.props;
 {wishes.length > 0 && (
   <section class="wishes section-shell" id="wishes" aria-labelledby="wishes-title">
     <div class="wishes-note" data-reveal>
-      <img src={`${import.meta.env.BASE_URL}decor/bow.webp`} alt="" width="180" height="113" loading="lazy" />
+      <img src={`${import.meta.env.BASE_URL}decor/bow.webp`} alt="" width="440" height="307" loading="lazy" />
       <h2 class="script-heading" id="wishes-title">Побажання</h2>
       {wishes.map(text => <p>{text}</p>)}
     </div>

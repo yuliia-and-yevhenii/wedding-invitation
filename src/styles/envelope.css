@@ -1,11 +1,12 @@
 .hero {
   --header: 75px;
-  --opening: 62svh;
+  --scene-height: 100svh;
+  --opening: calc(.62 * var(--scene-height));
   --grain: url('/decor/grain.webp');
-  --wing: url('/decor/wing.webp');
-  --tip: url('/decor/tip.webp');
+  --wing: url('/decor/ivory-wing.webp');
+  --tip: url('/decor/ivory-tip.webp');
   --accent: #edce93;
-  --envelope-width: min(47vw, 91svh);
+  --envelope-width: min(47vw, calc(0.91 * var(--scene-height)));
   --envelope-ratio: 1.63;
   --closed-offset: 0px;
   --closed-scale: 1;
@@ -20,42 +21,37 @@
   top: 0;
   isolation: isolate;
   align-items: center;
-  height: 100svh;
+  height: var(--scene-height);
   padding-bottom: var(--header);
-  overflow: hidden;
+  overflow: clip;
   background: #152d24;
 }
 .garden-backdrop, .garden-corner, .hero-scene::before {
   position: absolute;
   pointer-events: none;
 }
-.garden-backdrop {
-  inset: -5%;
-  z-index: -3;
-  opacity: .34;
-  filter: blur(5px) saturate(.59);
-}
-.garden-backdrop img {
-  width: 250%;
-  max-width: none;
-  height: 100%;
-  object-fit: cover;
-  object-position: left top;
-}
-.garden-corner {
-  z-index: -2;
-  filter: saturate(.65) brightness(.66) blur(.85px);
-}
 .garden-corner img { width: 100%; height: 100%; }
-.hero-scene::before {
-  content: "";
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(to top, #0d170dc9, transparent 29%),
-    radial-gradient(ellipse at 50% 47%, transparent 18%, #17201326 93%);
-}
 
 @media (min-width: 768px) {
+  .garden-backdrop {
+    inset: -5% auto -5% -5%;
+    width: 275%;
+    z-index: -3;
+    opacity: .34;
+    background-size: cover;
+    filter: blur(5px) saturate(.59);
+  }
+  .garden-corner {
+    z-index: -2;
+    filter: saturate(.65) brightness(.66) blur(.85px);
+  }
+  .hero-scene::before {
+    content: "";
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, #0d170dc9, transparent 29%),
+      radial-gradient(ellipse at 50% 47%, transparent 18%, #17201326 93%);
+  }
   /* Anchor the two petal tips to the moving corners of the paper. */
   .hero-scene {
     --half-width: calc(var(--envelope-width) / 2);
@@ -65,6 +61,7 @@
   .can-fold .garden-corner { translate: 0 calc(var(--opened, 0) * var(--header) / 2); }
   .garden-start {
     width: 54vw;
+    background-size: 100% 100%;
     aspect-ratio: 6 / 13;
     left: calc(50% - var(--half-width));
     top: calc(var(--midpoint) - var(--half-height));
@@ -90,6 +87,7 @@
   margin-inline: auto;
 }
 .can-fold .env-group {
+  will-change: transform;
   --closed: calc(1 - var(--opened, 0));
   transform: translateY(calc(var(--closed-offset) * var(--closed) + var(--opened, 0) * var(--header) / 2))
     scale(calc(var(--closed-scale) * var(--closed) + var(--opened, 0)));
@@ -97,7 +95,7 @@
 .env-case {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: clip;
   width: 100%;
   aspect-ratio: var(--envelope-ratio);
   border-radius: 3px;
@@ -105,24 +103,12 @@
   background: linear-gradient(135deg, #fffdf1, #ddd1b9);
   box-shadow: 0 2px 5px #19180688, 1px 16px 26px #19180649, 1px 29px 64px #15170438;
 }
-.env-case::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .17;
-  background: var(--grain) repeat;
-  background-size: 112px;
-  mix-blend-mode: soft-light;
-}
 .env-sheet {
   position: absolute;
   inset: 3.3% 2%;
-  filter: drop-shadow(0 1px 1px #1f231788) drop-shadow(0 1cqh 2.4cqh #2425159c);
+  box-shadow: 0 1px 2px #1f231788, 0 1cqh 2.4cqh #2425159c;
 }
 .env-folds {
-  /* Recolour the relief as a single layer so the folds still cast shadows. */
-  filter: grayscale(1) url(#ivory);
   position: absolute;
   top: 0;
   left: 100%;
@@ -130,19 +116,18 @@
   height: 100cqw;
   transform-origin: top left;
   transform: rotate(90deg);
-  container-type: size;
   pointer-events: none;
   display: none;
 }
 /* After the link target, just 8px remain before the scene scrolls away. */
-.hero.can-fold { height: calc(100svh + var(--opening) + 8px); }
+.hero.can-fold { height: calc(var(--scene-height) + var(--opening) + 8px); }
 .can-fold .env-folds { display: block; }
 #open-letter { position: absolute; top: var(--opening); }
 .env-hint {
   display: none;
   position: absolute;
   left: 50%;
-  bottom: calc(var(--header) + clamp(22px, 5svh, 70px));
+  bottom: calc(var(--header) + clamp(22px, calc(0.05 * var(--scene-height)), 70px));
   min-height: 44px;
   justify-content: center;
   transform: translateX(-50%);
@@ -159,7 +144,7 @@
 }
 .can-fold .env-hint { display: flex; }
 .env-hint:focus-visible { outline-color: var(--white); }
-.env-hint span { position: relative; height: clamp(18px,3svh,36px); width: 1px; background: currentColor; }
+.env-hint span { position: relative; height: clamp(18px,calc(0.03 * var(--scene-height)),36px); width: 1px; background: currentColor; }
 .env-hint span::after {
   position: absolute;
   content: "";
@@ -177,44 +162,19 @@
 @media (max-width: 767px) {
   .hero {
     --header: 61px;
-    --envelope-width: min(76vw, 38svh, 370px);
-    --closed-offset: 1.6svh;
+    --envelope-width: min(76vw, calc(0.38 * var(--scene-height)), 370px);
+    --closed-offset: calc(0.016 * var(--scene-height));
   }
   .hero-scene { background: #253d2b; }
-  .garden-backdrop { opacity: .7; filter: blur(6px) saturate(.62); }
-  .garden-backdrop img { width: 100%; transform: scale(1.58); }
-  .garden-corner { filter: saturate(.68) blur(.35px) brightness(.81); }
-  .garden-start {
-    width: 73%;
-    height: 73%;
-    top: 0;
-    left: -5%;
-    mask-image: linear-gradient(to right, #000 56%, transparent 73%),
-      linear-gradient(to bottom, #000 30%, transparent 75%);
-    mask-composite: intersect;
-    clip-path: inset(0 12% 7% 0);
-  }
-  .garden-end {
-    width: 82%;
-    height: 82%;
-    right: 0;
-    bottom: -.3%;
-    mask-image: linear-gradient(to left, #000 57%, transparent 80%),
-      linear-gradient(to top, #000 27%, transparent 55%);
-    mask-composite: intersect;
-    clip-path: inset(3% 0 0 4%);
-  }
-  .hero-scene::before {
-    background: linear-gradient(to top, #0d170dd9, transparent 26%),
-      radial-gradient(ellipse at 50% 45%, transparent 12%, #1720132e 92%);
-  }
-  .env-hint { bottom: calc(var(--header) + 3.8svh); }
+  .garden-backdrop, .garden-start { display: none; }
+  .garden-end { inset: 0; z-index: -1; }
+  .env-hint { bottom: calc(var(--header) + .038 * var(--scene-height)); }
   .env-case { aspect-ratio: .61; }
   .env-sheet { inset: 2% 3.3%; }
   .env-folds { inset: 0; width: auto; height: auto; transform: none; }
 }
 @media (max-height: 530px) {
-  .hero { --closed-offset: -6svh; }
+  .hero { --closed-offset: calc(-.06 * var(--scene-height)); }
   .env-hint { bottom: calc(var(--header) + 3px); font-size: .8rem; gap: 4px; }
   .env-hint span { height: 12px; }
 }
@@ -230,12 +190,10 @@
 .env-invitation::after {
   content:""; pointer-events:none; position:absolute; inset:2.6cqw; border:1px solid #dac59c9c;
 }
-.env-invitation::before,
-.env-wing::before,.env-tip::before {
+.env-invitation::before {
   content:""; position:absolute; inset:0; pointer-events:none;
-  background:var(--grain) repeat; background-size:111px 127px; mix-blend-mode:overlay;opacity:.26;
+  background:var(--grain) repeat; background-size:111px 127px; mix-blend-mode:multiply;opacity:.09;
 }
-.env-invitation::before {opacity:.09;mix-blend-mode:multiply}
 .env-callas {display:block;width:28cqw;height:auto; margin:0 0 3.75cqh;mix-blend-mode:screen;filter:invert(1) grayscale(1) sepia(1) brightness(1.8)}
 .env-caption {
   color:var(--accent); margin:0; font:650 max(12px,4.4cqw)/1.4 var(--serif);
@@ -260,27 +218,26 @@
 }
 .env-invitation time {font:600 max(16px, min(8cqw,4.85cqh))/1.12 var(--serif); letter-spacing:.02em; font-variant-numeric:lining-nums}
 .env-invitation time span {display:block;font-size:max(16px,.92em);margin-top:1.3cqh}
-.env-tip,.env-wing {
-  position:absolute; pointer-events:none; backface-visibility:hidden;
-  background:var(--skin) 0 0/100% 100% no-repeat;
-  transform: perspective(385cqh) var(--rotation, rotateX(0deg)) var(--mirror, scale(1));
-  filter: brightness(var(--light, 1)) drop-shadow(.12cqw .23cqw .24cqw #211c0f8c)
-    drop-shadow(.65cqw .9cqw var(--blur, 1.8cqw) #19170a96);
+/* The textures contain the relief and shadow. Mirror the opposite flaps
+   separately from their hinges so every fold stays in the same 2D plane. */
+.env-tip, .env-wing {
+  position: absolute;
+  will-change: transform;
 }
 .env-tip::before, .env-wing::before {
-  -webkit-mask:var(--skin) center/100% 100% no-repeat;
-  mask:var(--skin) center/100% 100% no-repeat;
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--skin) center / 100% 100% no-repeat;
 }
-.env-tip {
-  --skin:var(--tip); width:101%; left:-.5%; height:51%; transform-origin:50% 0;
-}
-.env-top {top:-.25%}
-.env-bottom {bottom:-.25%; transform-origin:center bottom;--mirror:scaleY(-1) translateY(100%)}
-.env-wing {
-  --skin:var(--wing); width:60.5%; height:101%; top:-.5%; transform-origin:left center;
-}
-.env-left {left:-.19%}
-.env-right {right:-.19%; transform-origin:right center;--mirror:scaleX(-1) translateX(100%)}
+.env-tip { --skin: var(--tip); width: 101%; left: -.5%; height: 51%; }
+.env-top { top: -.25%; transform-origin: top; }
+.env-bottom { bottom: -.25%; transform-origin: bottom; }
+.env-bottom::before { transform: scaleY(-1); }
+.env-wing { --skin: var(--wing); width: 60.5%; height: 101%; top: -.5%; }
+.env-left { left: -.19%; transform-origin: left; }
+.env-right { right: -.19%; transform-origin: right; }
+.env-right::before { transform: scaleX(-1); }
 @media (min-width: 768px) {
   .env-invitation::after { inset: 2.4cqh; }
   .env-callas { width: 14cqw; margin-bottom: 3.3cqh; }
@@ -295,7 +252,7 @@
 
 /* Keep the invitation readable on a short screen without rotating the paper. */
 @media (max-width: 767px) and (max-height: 530px) {
-  .hero { --envelope-width: min(68vw, 40svh); --closed-offset: -7svh; }
+  .hero { --envelope-width: min(68vw, calc(0.4 * var(--scene-height))); --closed-offset: calc(-.07 * var(--scene-height)); }
   .env-caption { font-size: 11px; letter-spacing: .09em; }
   .env-callas { width: 20cqw; margin-bottom: 2cqh; }
   .env-names { margin-top: 3cqh; font-size: 18cqw; }
