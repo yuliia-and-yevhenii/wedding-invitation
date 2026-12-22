@@ -39,6 +39,11 @@
   max-width: none;
 }
 
+.dress-sample.is-tinted img {
+  filter: hue-rotate(9deg) saturate(1.5);
+  opacity: .72;
+}
+
 .dress-looks { margin-top: clamp(33px, 3.2vw, 48px); }
 .dress-looks summary {
   display: flex;

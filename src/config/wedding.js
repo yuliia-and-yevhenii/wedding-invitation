@@ -48,7 +48,7 @@ export const wedding = {
     paletteAlt: 'Світло-жовтий, відтінки коричневого, ніжно-рожевий та відтінки зеленого.',
     // Номер зразка на фото атласу (зліва направо, спершу верхній ряд).
     colors: [
-      { hex: '#F9E5A8', tile: 8 },
+      { hex: '#FFE060', tile: 8, tint: true },
       { hex: '#BB8054', tile: 1 },
       { hex: '#754733', tile: 2 },
       { hex: '#41251D', tile: 3 },
@@ -68,7 +68,7 @@ export const wedding = {
   ],
   chat: {
     url: 'https://t.me/+aAsxoEHe0K0wODYy',
-    text: 'Діліться фото й відео з весілля в нашому Telegram-чаті.',
+    text: 'У Telegram-чаті ми ділитимемося організаційними деталями весілля. Тут можна буде поставити запитання, поспілкуватися й обмінятися фото та відео.',
   },
   rsvp: {
     endpoint: 'https://script.google.com/macros/s/AKfycbxSQrffu_DZB13cDdjG0acv2AZud195a6h3ph37w9ui9WsvpbkT31HfiyOxW4i1j4IR/exec',
@@ -77,7 +77,6 @@ export const wedding = {
   },
   closing: {
     image: couple,
-    position: { phone: '50% 30%', desktop: '50% 24%' },
     alt: 'Юлія та Євгеній цілуються в сонячному лісі',
     caption: null,
     contacts: [],

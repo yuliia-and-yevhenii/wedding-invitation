@@ -26,3 +26,29 @@ test('лише підтвердження з правильним ID вважа�
   }));
   await assert.rejects(submitRsvp(url, request, 10), {name:'AbortError'});
 });
+
+test('попередня версія скрипту отримує позначку після відхилення одного імені', async t => {
+  const request = prepareRequest({ ...fields, guestName: 'Софія' });
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (_, { body }) => {
+    const data = JSON.parse(body);
+    calls.push(data);
+    return Response.json(calls.length === 1
+      ? { ok: false, error: 'invalid' }
+      : { ok: true, id: data.id });
+  });
+  await submitRsvp('https://example.invalid', request);
+  const original = JSON.parse(request.body);
+  assert.deepEqual(calls, [original, { ...original, guestName: 'Софія (без прізвища)' }]);
+});
+
+test('анкета не повторює прийнятий чи непідтверджений запит і не доповнює повне ім’я', async t => {
+  const request = prepareRequest({ ...fields, guestName: 'Софія' });
+  const stub = t.mock.method(globalThis, 'fetch', async () => Response.json({ ok: true, id: request.id }));
+  await submitRsvp('https://example.invalid', request);
+  stub.mock.mockImplementation(async () => Response.json({ ok: false, error: 'busy' }));
+  await assert.rejects(submitRsvp('https://example.invalid', request), /unconfirmed/);
+  stub.mock.mockImplementation(async () => Response.json({ ok: false, error: 'invalid' }));
+  await assert.rejects(submitRsvp('https://example.invalid', prepareRequest(fields)), /invalid/);
+  assert.equal(stub.mock.callCount(), 3);
+});

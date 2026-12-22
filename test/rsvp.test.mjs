@@ -98,7 +98,7 @@ test('повтор після втрати підтвердження, конф�
 
 test('відхилення некоректних відповідей до запису',()=>{
   const {api,books,post}=mock();api.setupWedding();
-  for (const patch of [{id:'1'}, {guestName:'Ім’я'}, {guestName:'А Б'.repeat(60)}, {website:'spam'},
+  for (const patch of [{id:'1'}, {guestName:'   '}, {guestName:'123'}, {guestName:'---'}, {guestName:'А Б'.repeat(60)}, {website:'spam'},
     {drinks:['???']},{drinks:'Біле вино'},{attendance:'no'},{attendance:'maybe'},{drinks:['Міцні напої']},{version:1}])
     assert.equal(post({...sample,...patch}).error,'invalid');
   assert.equal(api.doPost({postData:{contents:'{'}}).ok,false);
@@ -162,4 +162,15 @@ test('якщо заголовки змінені, оновлення зупин�
   sheet.rows[0].splice(4,0,'Власна колонка');
   assert.throws(()=>api.setupWedding(),/заголовки/);
   assert.equal(sheet.rows[0][4],'Власна колонка');
+});
+
+test('ім’я без прізвища зберігається без змін для обох відповідей', () => {
+  const { api, books, post } = mock();
+  api.setupWedding();
+  for (const [guestName, attendance] of [['Мар’яна', 'yes'], ['Анна-Марія', 'no']]) {
+    const request = prepareRequest({ ...sample, guestName, attendance, drinks: [] });
+    const data = JSON.parse(request.body);
+    assert.deepEqual(post(data), { ok: true, id: request.id });
+    assert.equal(books[0].getSheetByName('Відповіді').rows.at(-1)[1], guestName);
+  }
 });

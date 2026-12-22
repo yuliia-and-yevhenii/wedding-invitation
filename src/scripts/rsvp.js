@@ -56,14 +56,14 @@ form.addEventListener('submit', async (event) => {
   event.preventDefault();
   if (submit.disabled || saved) return;
   const names = name.value.trim().split(/\s+/u);
-  const hasFullName = names.length >= 2 && names.every(part => /\p{L}/u.test(part));
+  const hasName = names.every(part => /\p{L}/u.test(part));
   const hasAttendance = ['yes', 'no'].includes(form.elements.attendance.value);
-  setError(nameError, hasFullName ? '' : 'Введіть ім’я та прізвище.', [name]);
+  setError(nameError, hasName ? '' : 'Введіть ваше ім’я.', [name]);
   setError(attendanceError, hasAttendance ? '' : 'Оберіть відповідь про присутність.', attendance);
   report('', '');
 
-  if (!hasFullName || !hasAttendance) {
-    (hasFullName ? attendance[0] : name).focus();
+  if (!hasName || !hasAttendance) {
+    (hasName ? attendance[0] : name).focus();
     return;
   }
 

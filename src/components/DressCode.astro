@@ -9,8 +9,8 @@ const { dressCode } = Astro.props;
       <h2 class="script-heading" id="dress-title">Дрес-код</h2>
       <p>{dressCode.text}</p>
       <div class="dress-palette" role="img" aria-label={dressCode.paletteAlt}>
-        {dressCode.colors.map(({ tile, hex }) => (
-          <span class="dress-sample" style={{ backgroundColor: hex }}>
+        {dressCode.colors.map(({ tile, hex, tint }) => (
+          <span class:list={["dress-sample", { "is-tinted": tint }]} style={{ backgroundColor: hex }}>
             {tile && <img src={dressCode.satin.src} loading="lazy" alt=""
               width={dressCode.satin.width} height={dressCode.satin.height}
               style={{ left: `-${(tile - 1) % 4 * 100}%`, top: `-${Math.floor((tile - 1) / 4) * 100}%` }} />}

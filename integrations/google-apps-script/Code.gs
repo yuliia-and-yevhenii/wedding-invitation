@@ -127,7 +127,7 @@ function validate_(data) {
       data.drinks.length > OPTIONS.length || data.drinks.some(d => !OPTIONS.includes(d)) ||
       (data.attendance === 'no' && data.drinks.length)) return null;
   const parts = data.guestName.trim().split(/\s+/u);
-  if (parts.length < 2 || !parts.every(part => /\p{L}/u.test(part))) return null;
+  if (!parts.every(part => /\p{L}/u.test(part))) return null;
   return [parts.join(' '), data.attendance === 'yes' ? 'Так' : 'Ні',
     OPTIONS.filter(d => data.drinks.includes(d)).join(', ')];
 }
