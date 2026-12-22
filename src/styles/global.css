@@ -272,6 +272,7 @@ section[id] { scroll-margin-top: 24px; }
   text-decoration: underline 1px var(--gold);
 }
 .calendar-save:hover { text-decoration-color: currentColor; }
+.calendar-help { margin-top: 6px; max-width: 32ch; text-wrap: pretty; }
 .date-strip {
   list-style: none;
   padding: 0;
@@ -555,6 +556,7 @@ section[id] { scroll-margin-top: 24px; }
   .calendar-title { display: contents; }
   .calendar-title .script-heading { font-size: 3rem; }
   .calendar-save { grid-row: 4; margin: 0; justify-self: center; }
+  .calendar-help { grid-row: 5; margin: 0 auto; text-wrap: balance; }
   .calendar-title time { margin-top: -8px; font-size: 1rem; }
   .date-strip { margin-inline: auto; width: min(100%, 430px); }
   .is-wedding::before { width: min(17vw, 70px); }

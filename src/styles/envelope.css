@@ -167,9 +167,13 @@
   }
   .hero-scene { background: #253d2b; }
   .garden-backdrop, .garden-start { display: none; }
-  .garden-end { inset: 0; z-index: -1; }
+  /* Keep the static image and the moving sheet on separate compositing layers.
+     Rounded clipping here forces WebKit to repaint the paper as the flaps move. */
+  .garden-end { inset: 0; z-index: -1; will-change: transform; }
+  .can-fold .env-sheet { will-change: transform; }
+  .can-fold .env-hint { will-change: opacity; }
   .env-hint { bottom: calc(var(--header) + .038 * var(--scene-height)); }
-  .env-case { aspect-ratio: .61; }
+  .env-case { aspect-ratio: .61; border-radius: 0; }
   .env-sheet { inset: 2% 3.3%; }
   .env-folds { inset: 0; width: auto; height: auto; transform: none; }
 }

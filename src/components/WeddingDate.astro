@@ -20,6 +20,9 @@ const days = [-2, -1, 0, 1, 2].map(offset => event.plus({ days: offset }));
         </svg>
         Додати в календар
       </a>
+      <p class="calendar-help small-note" role="status" hidden>
+        Подія не відкрилася? У меню «…» Telegram виберіть «Відкрити в Safari» й знову натисніть «Додати в календар».
+      </p>
     </div>
     <ol class="date-strip" aria-label="Дні весільного тижня">
       {days.map(day => (
@@ -35,11 +38,25 @@ const days = [-2, -1, 0, 1, 2].map(offset => event.plus({ days: offset }));
   </div>
 </section>
 <script>
-  // Keep a real navigation to text/calendar for iOS, including without JS.
-  const link = document.querySelector('a[data-google-calendar]');
-  if (link instanceof HTMLAnchorElement && /\bAndroid\b/i.test(navigator.userAgent)) {
-    link.href = link.dataset.googleCalendar;
-    link.removeAttribute('type');
-    link.setAttribute('aria-label', 'Додати в Google Календар');
+  import { calendarLink } from '../lib/calendar-link.mjs';
+
+  const link = document.querySelector<HTMLAnchorElement>('.calendar-save');
+  if (link?.dataset.googleCalendar) {
+    const { via, href } = calendarLink(link.href, link.dataset.googleCalendar, window);
+    if (via !== 'direct') {
+      link.href = href;
+      link.removeAttribute('type');
+      link.setAttribute('aria-label', via === 'google' ? 'Додати в Google Календар' : 'Додати в календар через Safari');
+    }
+    if (via === 'safari') {
+      const hint = document.querySelector<HTMLElement>('.calendar-help');
+      link.addEventListener('click', () => {
+        // Let the actual tap open Safari. Offer help only if we stay here.
+        const timer = window.setTimeout(() => {
+          if (hint && !document.hidden) hint.hidden = false;
+        }, 1500);
+        document.addEventListener('visibilitychange', () => clearTimeout(timer), { once: true });
+      }, { once: true });
+    }
   }
 </script>
