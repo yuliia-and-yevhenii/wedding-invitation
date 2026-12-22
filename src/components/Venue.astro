@@ -12,7 +12,7 @@ const photos = await Promise.all([venue, ...(venue.gallery ?? [])].map(async (ph
 ---
 <section class="section-shell venue" id="venue" aria-labelledby="venue-title">
   <h2 class="script-heading" id="venue-title" data-reveal>Локація</h2>
-  <div class="venue-album" data-reveal style={{ '--phone': venue.position.phone, '--desktop': venue.position.desktop }}>
+  <div class="venue-album" data-album={`Світлини ${venue.name}`} data-reveal style={{ '--phone': venue.position.phone, '--desktop': venue.position.desktop }}>
     {photos.map((photo, index) => (
       <a class="venue-print" href={photo.full} data-caption={photo.caption ?? photo.alt}
         aria-label={`Збільшити фото. ${photo.alt}`}>
@@ -43,22 +43,4 @@ const photos = await Promise.all([venue, ...(venue.gallery ?? [])].map(async (ph
       Прокласти маршрут
     </a>}
   </div>
-  <dialog class="venue-viewer" aria-label={`Світлини ${venue.name}`}>
-    <button type="button" class="viewer-close" aria-label="Закрити">
-      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true" stroke="currentColor" stroke-width="1.5"><path d="m2 2 18 18M2 20 20 2"/></svg>
-    </button>
-    <div class="viewer-stage"></div>
-    <div class="viewer-controls">
-      <button type="button" data-step="-1" aria-label="Попереднє фото" hidden={photos.length < 2}>
-        <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M25 10H2m8-8-8 8 8 8"/></svg>
-      </button>
-      <p aria-live="polite" aria-atomic="true"></p>
-      <button type="button" data-step="1" aria-label="Наступне фото" hidden={photos.length < 2}>
-        <svg width="26" height="20" viewBox="0 0 26 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 10h23m-8-8 8 8-8 8"/></svg>
-      </button>
-    </div>
-  </dialog>
-  <script>
-    import '../scripts/venue.js';
-  </script>
 </section>

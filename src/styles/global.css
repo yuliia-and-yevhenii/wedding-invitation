@@ -324,72 +324,6 @@ section[id] { scroll-margin-top: 24px; }
   font-size: .94rem;
 }
 .dark-section { background: var(--green) url("/decor/dark-paper.png"); color: var(--white); }
-.dress-inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: center;
-  gap: clamp(32px, 8vw, 138px);
-  padding-block: clamp(63px, 7.5vw, 118px);
-}
-.dress-frame {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  place-items: center;
-  padding: 10% 9%;
-  min-height: 285px;
-  aspect-ratio: 1.6;
-}
-.brass-frame {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: center / 100% 100% no-repeat url("/decor/frame.webp");
-}
-.dress-frame .script-heading {
-  text-align: center;
-  font-size: clamp(3.75rem, 6.5vw, 6.5rem);
-}
-.dress-callas {
-  position: absolute;
-  width: 43%;
-  max-width: 220px;
-  top: -20%;
-  left: -7%;
-  transform: rotate(-21deg);
-  z-index: 1;
-  pointer-events: none;
-}
-.dress-copy > p:first-child { text-wrap: balance; max-width: 400px; font-size: clamp(1.35rem, 2vw, 1.6rem); margin-bottom: 24px; }
-.dress-copy .eyebrow { color: #dfcfaa; margin-bottom: 12px; }
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(6px, 1.25vw, 18px);
-  max-width: 438px;
-  list-style: none;
-  padding: 0;
-}
-.swatches li { display: grid; grid-template-columns: minmax(0,1fr); align-content: start; justify-items: center; gap: 6px; text-align: center; font-size: 1.05rem; }
-.swatch {
-  display: block;
-  width: 100%;
-  aspect-ratio: 1;
-  max-width: 74px;
-}
-.swatch > span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--swatch) url("/decor/fabric.png") center / 100% 100%;
-  -webkit-mask: center / contain no-repeat url("/decor/heart.png");
-  mask: center / contain no-repeat url("/decor/heart.png");
-}
-
-.swatches li:last-child .swatch {
-  filter: drop-shadow(.8px 0 #dfcfaa) drop-shadow(-.8px 0 #dfcfaa)
-    drop-shadow(0 .8px #dfcfaa) drop-shadow(0 -.8px #dfcfaa);
-}
 .wishes { padding-top: clamp(62px, 6vw, 96px); text-align: center; }
 .wishes-note { display: grid; justify-items: center; }
 .wishes-note > img { width: clamp(102px, 11vw, 145px); margin-bottom: 13px; }
@@ -573,8 +507,7 @@ section[id] { scroll-margin-top: 24px; }
 
 @media (max-width: 1023px) {
   .calendar-inner { padding-inline: 1%; }
-  .dress-inner, .rsvp { gap: 38px; }
-  .dress-frame { min-height: 220px; }
+  .rsvp { gap: 38px; }
   .rsvp { grid-template-columns: 4fr 6fr; }
 }
 
@@ -618,15 +551,6 @@ section[id] { scroll-margin-top: 24px; }
   .is-wedding::before { width: min(17vw, 70px); }
 
   .framed-photo img { object-position: var(--phone, center); }
-  .dress-inner { grid-template-columns: 1fr; gap: 24px; padding-block: 65px 56px; }
-  .dress-frame { width: min(95%, 410px); min-height: 0; justify-self: center; }
-  .dress-frame .script-heading { font-size: clamp(3.55rem, 12.7vw, 5.35rem); }
-  .dress-callas { top: -24%; }
-  .dress-copy { justify-items: center; display: grid; text-align: center; }
-  .dress-copy > p:first-child { margin-bottom: 18px; }
-  .swatches { width: min(100%, 410px); gap: 6px; }
-  .swatches li { font-size: min(4.12vw, 1.08rem); }
-
   .wishes { padding-top: 50px; }
   .wishes-note h2 { margin-bottom: 15px; }
   .wishes-divider { gap: 13px; margin-top: 28px; }
@@ -659,7 +583,6 @@ section[id] { scroll-margin-top: 24px; }
 
 @media (max-width: 359px) {
   .site-header { padding-inline: 13px; }
-  .swatches li { font-size: .9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
-const viewer = document.querySelector('.venue-viewer');
-const prints = Array.from(document.querySelectorAll('.venue-print'));
+const viewer = document.querySelector('.photo-viewer');
+let prints = [];
 const caption = viewer.querySelector('p');
 const stage = viewer.querySelector('.viewer-stage');
 let current = 0;
@@ -12,7 +12,7 @@ function show(index) {
   photo.alt = thumb.alt;
   photo.src = thumb.currentSrc || thumb.src;
   stage.replaceChildren(photo);
-  caption.textContent = `${current + 1} / ${prints.length} · ${print.dataset.caption}`;
+  caption.textContent = `${current + 1} / ${prints.length} · ${print.dataset.caption ?? thumb.alt}`;
 
   // Keep the thumbnail visible while the full picture downloads.
   const full = new Image();
@@ -22,15 +22,21 @@ function show(index) {
 }
 
 if (typeof viewer.showModal === 'function') {
-  prints.forEach((print, index) => {
-    print.setAttribute('aria-haspopup', 'dialog');
-    print.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      show(index);
-      viewer.showModal();
+  for (const album of document.querySelectorAll('[data-album]')) {
+    const links = Array.from(album.querySelectorAll('a'));
+    links.forEach((print, index) => {
+      print.setAttribute('aria-haspopup', 'dialog');
+      print.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        prints = links;
+        viewer.setAttribute('aria-label', album.dataset.album);
+        for (const button of viewer.querySelectorAll('[data-step]')) button.hidden = links.length < 2;
+        show(index);
+        viewer.showModal();
+      });
     });
-  });
+  }
   viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => {
     if (event.target === viewer || event.target === stage) viewer.close();

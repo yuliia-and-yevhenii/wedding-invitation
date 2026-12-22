@@ -1,0 +1,33 @@
+html:has(.photo-viewer[open]) { overflow: hidden; }
+.photo-viewer {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100dvh;
+  padding: 10px clamp(12px, 3vw, 48px) max(10px, env(safe-area-inset-bottom));
+  border: 0;
+  color: var(--paper);
+  background: transparent;
+}
+.photo-viewer::backdrop { background: #16251c; }
+.photo-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 10px; }
+.viewer-stage { display: grid; place-items: center; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.viewer-stage img { max-height: 100%; width: auto; object-fit: contain; }
+.viewer-controls { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: min(100%, 700px); margin: auto; }
+.viewer-controls p { font-size: 1.1rem; text-align: center; margin: auto; text-wrap: balance; }
+.photo-viewer button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  border-radius: 50%;
+  border: 1px solid #efe8d77a;
+}
+.photo-viewer button:hover { background: #ffffff1a; }
+.photo-viewer button:focus-visible { outline-color: var(--cream); }
+.viewer-close { justify-self: end; }

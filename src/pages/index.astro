@@ -3,6 +3,7 @@ import InvitationLayout from '../layouts/InvitationLayout.astro';
 import Hero from '../components/Hero.astro';
 import Invitation from '../components/Invitation.astro';
 import WeddingDate from '../components/WeddingDate.astro';
+import PhotoViewer from '../components/PhotoViewer.astro';
 import Venue from '../components/Venue.astro';
 import DressCode from '../components/DressCode.astro';
 import GuestWishes from '../components/GuestWishes.astro';
@@ -21,10 +22,11 @@ const dateLabel = event.toFormat('dd.MM.yyyy');
   <Invitation invitation={wedding.invitation} proposal={wedding.proposal} />
   <WeddingDate event={event} />
   <Venue venue={wedding.venue} />
-  <DressCode dressCode={wedding.dressCode} callas={wedding.decor.callas} />
+  <DressCode dressCode={wedding.dressCode} />
   <GuestWishes wishes={wedding.wishes} />
   <RsvpForm names={wedding.names} rsvp={wedding.rsvp} />
   <WeddingChat chat={wedding.chat} />
   <Countdown event={event} />
   <Closing closing={wedding.closing} names={wedding.names} />
+  <PhotoViewer />
 </InvitationLayout>
