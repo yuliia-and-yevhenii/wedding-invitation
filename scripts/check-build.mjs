@@ -4,6 +4,7 @@ import { join } from 'node:path';
 
 const base = process.env.PAGES_BASE || '/';
 const html = readFileSync('dist/index.html', 'utf8');
+assert.ok(html.split('</head>')[0].includes('<meta name="robots" content="noindex, nofollow">'), 'У запрошенні має бути тег robots із noindex, nofollow');
 const times = [...html.matchAll(/<time datetime="([^"]+T[^"]+)"/g)].map(match => match[1]);
 assert.ok(times.length >= 3 && times.every(time => time === times[0]), 'Час на листівці, в календарі й таймері має збігатися');
 assert.ok(html.includes('href="#open-letter"') && html.includes('id="open-letter"'), 'Перевірте посилання на листівку');
