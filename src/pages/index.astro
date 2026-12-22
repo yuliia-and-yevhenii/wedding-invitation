@@ -13,6 +13,7 @@ import Countdown from '../components/Countdown.astro';
 import Closing from '../components/Closing.astro';
 import { wedding } from '../config/wedding.js';
 import { weddingDate } from '../lib/wedding-date.mjs';
+import { googleCalendarUrl } from '../lib/calendar.mjs';
 
 const event = weddingDate(wedding);
 const dateLabel = event.toFormat('dd.MM.yyyy');
@@ -20,7 +21,7 @@ const dateLabel = event.toFormat('dd.MM.yyyy');
 <InvitationLayout dateLabel={dateLabel}>
   <Hero hero={wedding.hero} names={wedding.names} event={event} />
   <Invitation invitation={wedding.invitation} proposal={wedding.proposal} />
-  <WeddingDate event={event} />
+  <WeddingDate event={event} googleUrl={googleCalendarUrl(wedding)} />
   <Venue venue={wedding.venue} />
   <DressCode dressCode={wedding.dressCode} />
   <GuestWishes wishes={wedding.wishes} />

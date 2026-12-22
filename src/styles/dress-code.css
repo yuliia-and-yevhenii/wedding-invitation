@@ -40,8 +40,8 @@
 }
 
 .dress-sample.is-tinted img {
-  filter: hue-rotate(9deg) saturate(1.5);
-  opacity: .72;
+  filter: hue-rotate(3deg) saturate(1.15) brightness(.98);
+  opacity: .8;
 }
 
 .dress-looks { margin-top: clamp(33px, 3.2vw, 48px); }

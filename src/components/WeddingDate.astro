@@ -1,5 +1,5 @@
 ---
-const { event } = Astro.props;
+const { event, googleUrl } = Astro.props;
 const local = event.setLocale('uk');
 const month = local.toFormat('LLLL');
 const days = [-2, -1, 0, 1, 2].map(offset => event.plus({ days: offset }));
@@ -12,7 +12,8 @@ const days = [-2, -1, 0, 1, 2].map(offset => event.plus({ days: offset }));
         {local.toFormat('cccc · d MMMM yyyy')}
         <span>{local.toFormat('HH:mm')}</span>
       </time>
-      <a class="calendar-save" download="wedding.ics" href={`${import.meta.env.BASE_URL}wedding.ics`}>
+      <a class="calendar-save" href={`${import.meta.env.BASE_URL}wedding.ics`}
+        type="text/calendar" data-google-calendar={googleUrl} referrerpolicy="no-referrer">
         <svg width="19" height="20" aria-hidden="true" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" fill="none" viewBox="0 0 20 21">
           <rect x="1.5" y="3.5" width="17" height="16" rx="2"/>
           <path d="M6 1v5m8-5v5M2 8.5h16M10 11.5v5m-2.5-2.5h5"/>
@@ -33,3 +34,12 @@ const days = [-2, -1, 0, 1, 2].map(offset => event.plus({ days: offset }));
     </ol>
   </div>
 </section>
+<script>
+  // Keep a real navigation to text/calendar for iOS, including without JS.
+  const link = document.querySelector('a[data-google-calendar]');
+  if (link instanceof HTMLAnchorElement && /\bAndroid\b/i.test(navigator.userAgent)) {
+    link.href = link.dataset.googleCalendar;
+    link.removeAttribute('type');
+    link.setAttribute('aria-label', 'Додати в Google Календар');
+  }
+</script>

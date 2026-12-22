@@ -56,3 +56,12 @@ if (preview && process.env.PAGES_ORIGIN) {
     assert.ok(existsSync(join('dist', preview.slice(root.href.length))), 'Зображення для месенджерів відсутнє у збірці');
   }
 }
+
+const saveLink = html.match(/<a\b[^>]*\bdata-google-calendar="([^"]+)"[^>]*>/);
+assert.ok(saveLink, 'Відсутня кнопка додавання події');
+assert.ok(saveLink[0].includes(`href="${base}wedding.ics"`) && !/\sdownload\b/.test(saveLink[0]),
+  'iOS має отримувати пряме посилання на подію без примусового завантаження');
+const endUtc = new Date(dayEnd).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+assert.ok(calendar.includes('DTEND:' + endUtc + '\r\n'), 'Весілля в календарі має завершуватись опівночі');
+const google = new URL(saveLink[1].replaceAll('&amp;', '&'));
+assert.equal(google.searchParams.get('dates'), eventUtc + '/' + endUtc);
