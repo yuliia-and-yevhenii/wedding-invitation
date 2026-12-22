@@ -75,13 +75,26 @@
 }
 .looks-album a {
   display: block;
-  padding: clamp(5px, .55vw, 8px);
-  background: var(--paper) url("/decor/paper.png");
-  box-shadow: 0 6px 18px #12271a63;
+  position: relative;
+  isolation: isolate;
+  padding: 9.25% 7%;
+  filter: drop-shadow(0 6px 12px #101d1570);
   cursor: zoom-in;
   transition: translate .3s ease;
 }
-.looks-album img { width: 100%; }
+.looks-album a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-image: url("/decor/frame.webp") 145 fill / 12% 14.5%;
+}
+.looks-album img {
+  width: 100%;
+  --fade: transparent, black 1.5%, black 98.5%, transparent;
+  mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
+  mask-composite: intersect;
+}
 @media (hover: hover) {
   .dress-looks summary:hover .script-heading { color: var(--brass); }
   .looks-album a:hover { translate: 0 -4px; }
